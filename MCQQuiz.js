@@ -44,8 +44,9 @@ for (let i = 0; i < length; i++){
 }
 
 // AI detected a syntax error here. Just for the honesty.
+// Also, it was innerHTML and AI told me it was why the < sign didn't appear so it is now textcontent. Stupid me
 buttonsText.forEach((button, i) => {
-    button.innerHTML = choices[0][i];
+    button.textContent = choices[0][i];
 });
 
 
@@ -106,7 +107,7 @@ function nextQ(){
                 button.hidden = true;
                 buttons[i].hidden = true;
             } else {
-                button.innerHTML = choices[progress][i];
+                button.textContent = choices[progress][i];
                 button.hidden = false;
                 buttons[i].hidden = false;
             }
@@ -123,6 +124,8 @@ function nextQ(){
         else if (percent < 100) {feedbck.textContent = "Seems like somebody was focusing";}
         else if (percent == 100) {feedbck.textContent = "OMG, you're a nerd! You aced it. Winner Winner Chicken Dinner!!";}
         finished = true;
+
+        if(percent > 50){approved();}
     }
     
     if (finished){
@@ -135,3 +138,7 @@ function nextQ(){
     }
 }
 
+function approved(){
+    let stamp = document.getElementById("stamp")
+    stamp.style.display = "block";
+}

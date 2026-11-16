@@ -558,8 +558,8 @@ button:active{
     position: absolute;
     top: calc(50% - 0.75rem);
     align-items: center;
-
 }
+
 @media (max-width: 768px) {
     .keyGuide{display: none;}
 }
@@ -711,3 +711,4 @@ button:active{
         font-weight: 700;
     }
 }
+

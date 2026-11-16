@@ -1,0 +1,571 @@
+:root{
+    --SunMoonGradient: radial-gradient(circle,rgba(255, 232, 117, 1) 0%, rgba(255, 232, 117, 0.05) 60%, rgba(255, 231, 112, 0) 100%);
+    --sidebarGradient: linear-gradient(160deg,#ffab02, #e9cf5d3a);
+    --heroGradient:linear-gradient( var(--gradient-angle), rgba(255, 183, 3, 1) 0%, rgba(255, 170, 3, 1) 20%, rgba(255, 192, 3, 1) 45%, rgba(255, 200, 3, 1) 80%, rgba(255, 183, 3, 1) 100% );
+    --black: rgb(25, 25, 25);
+    --white: #fff7f7;
+    --normal-font-color: rgb(25, 25, 25);
+    --normal-bg-color: #FFFFF0;
+    --other-bg-color: #FFFACD;
+    --overlay-bg-color: #939eac;
+    --terminal-bg-color: #2d3748;
+    --terminal-font-color: whitesmoke;
+}
+
+@property --gradient-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 90deg;
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar,
+.sidenav::-webkit-scrollbar {
+    display: none;
+}
+
+html, body, .sidenav {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23FFF" stroke="%23000" stroke-width="3" d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.35Z"></path></svg>'), default;
+}
+
+a, button{
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="%23000" stroke-width="3"><circle cx="12" cy="12" r="8.5"></circle><path d="M1 12h5M18 12h5M12 6V1.04M12 23v-4.96M11.95 11.95h.1v.1h-.1z"></path></g></svg>'), default;
+}
+
+
+*, *::before, *::after {
+    box-sizing: border-box; /* AI recommended */
+}
+
+body{
+    text-align: center;
+    color: var(--normal-font-color);
+    background-color: var(--normal-bg-color);
+    font-family: "Poppins", sans-serif;
+    margin:0;
+}
+
+a{
+    text-decoration: none;
+    color: var(--normal-font-color);
+}
+
+i{
+    font-weight: 200;
+    letter-spacing: -1px;
+}
+
+h1{
+    font-size: 3em;
+}
+
+section{
+    min-height: 100vh;
+    padding: 2em;
+    padding-top: 5em;
+    width: min(900px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Stupid me wrote nthchild. Anyway, so AI caught this. */
+section:nth-of-type(even){background-color: var(--other-bg-color);}
+
+@media (min-width: 900px){
+    section:nth-of-type(even){
+        
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+    }
+
+    section:nth-of-type(2n+4){
+        border-top-left-radius: 50px;
+        border-top-right-radius: 50px;
+    }
+
+    section:last-of-type{
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+/* ---Hero Styling--- */
+
+#start{
+    z-index: 10001;
+    transition: --a 1s;
+    /* Made the gradient, and animated it, but didn't work as intended, so AI corrected it. But like the gradient itself is mine. */
+    animation: gradient-spin 15s linear infinite;
+    background: var(--heroGradient);
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    
+    a{
+        margin-bottom: 2em;
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        font-size: 100%;
+        text-wrap: pretty;
+    }
+
+    h1{
+        margin-top: .5em;
+        margin-bottom: 1em;
+        font-family: "Poppins", sans-serif;
+        font-size: 15vw;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+    }
+}
+
+@keyframes gradient-spin {
+    from { --gradient-angle: 90deg; }
+    to { --gradient-angle: 450deg; }
+}
+
+#start-content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#lottieAnim {
+    margin-bottom: 5em;
+}
+
+/* Button & Input Styling */
+
+input, 
+button{
+    border-radius: 10px;
+    padding: 1em;
+    width: 100%;
+    margin: 1em 0 1em 0;
+    font-family: "VT323", monospace;
+    font-size: larger;
+}
+
+/* UP Button Styling */
+#up{
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    z-index: 9999;
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 40px;
+    font-size: 40px;
+    color: var(--normal-font-color);
+    background-color: #00000000;
+}
+
+/* Sidebar Styling */
+
+.sidenav{
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    background: var(--sidebarGradient);
+    backdrop-filter: blur(25px);
+    transition: 0.5s;
+    width: 0;
+    text-align: left;
+    
+    height: 100vh;
+    .links{
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        padding: 1em;
+        padding-bottom: 10em;
+    } 
+    /* RESOLVED: No idea why it glitches like that! If you have any idea why please tell me. */
+    /* Actually the GLITCH IS SOLVED. I think this could be a zindex issue, but what matters is it isn't glitching anymore! */
+
+    /* (⊙ˍ⊙) */
+    /* Stupid me didn't write this overflow line, thinking it was irrelevant, but AI told me otherwise. It sure is relevant, because without it the <a> stay outside the navbar */
+
+    overflow-x: hidden; 
+
+    a{
+        display: block;
+        margin: 1em;
+        color: var(--black);
+        font-weight: 600;
+        color: var(--normal-font-color);
+    }
+
+    a:hover{
+        transition: 0.5s;
+        font-weight: 700;
+        color: #fdfadf;
+    }
+
+}
+
+.menu-toggle{
+    position: fixed;
+    left: 0;
+    top: 20px;
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+    background-color: var(--white);
+    padding: 10px;
+    display: flex;
+    justify-content: end;
+    filter: drop-shadow(-3px 5px 5px var(--black));
+    transition: .5s;
+    background-color: var(--normal-font-color);
+    z-index: 9999;
+}
+
+/* Night Mode */
+
+#NightMode img{
+    width: 90px;
+    height: 90px;
+
+    z-index: 10000;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    background: var(--SunMoonGradient);
+    border-radius: 50px;
+}
+
+/* Figure sections */
+
+.figurebytext{
+    display: flex;
+
+    .text{
+        text-align: left;
+    }
+
+    .figure{
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        video {
+            border: 2px solid var(--black);
+            filter: drop-shadow(3px 5px var(--black));
+            border-radius: 20px;
+        }
+    }
+}
+
+/* Scroll reveal */
+/* The following classes were done by AI, to do the sticky scroll reveal. */
+@media (min-width: 800px){
+.explanation-pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+}
+
+.figurebytext {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+}
+
+.figurebytext .figure {
+    position: sticky;
+    top: 10vh;
+    align-self: start;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+}
+
+.figurebytext .figure img,
+.figurebytext .figure video {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+body.reveal-ready .explanation .text > p,
+body.reveal-ready .explanation .explanation-pin > p {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    
+}
+
+body.reveal-ready .explanation .text > p.revealed,
+body.reveal-ready .explanation .explanation-pin > p.revealed {
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .figurebytext {
+        grid-template-columns: 1fr;
+    }
+
+    .figurebytext .figure {
+        position: static;
+    }
+}
+
+.figurebytext {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+    min-height: 100vh;
+}
+
+.figurebytext .figure {
+    position: sticky;
+    top: 10vh;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+}
+
+.figurebytext .figure img,
+.figurebytext .figure video {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+/*AI ends here*/
+}
+/* Figure sections (for compatibility reasons) */
+
+@media (max-width: 800px) {
+    .figurebytext{
+        display: block;
+    }
+}
+
+
+/* Code Snippets */
+
+pre{
+    background-color: var(--terminal-bg-color);
+    color: var(--terminal-font-color);
+    text-align: left;
+    border-radius: 5px;
+    padding: 20px;
+    text-wrap: pretty;
+    white-space: pre-wrap; /* AI recommended: lets long code lines wrap instead of overflowing */
+    overflow-wrap: anywhere; /* AI recommended */
+}
+
+/* MCQ Styling */
+.JSquestionsarray,
+.JSanswersarray,
+.JSchoicesarray {
+    display: none;
+}
+
+
+@keyframes correct {
+    100% {
+        background-color: rgb(33, 155, 9);
+        color: var(--white);
+        filter: drop-shadow(0 5px var(--black));
+        transform: scale(1) rotate(0);
+    }
+    75%{
+        transform: scale(1.05) rotate(5deg);
+        background-color: rgb(33, 155, 9);
+        color: var(--white);
+        filter: drop-shadow(0 5px var(--black));
+    }
+}
+@keyframes incorrect {
+    100% {
+        background-color: rgb(250, 58, 58);
+        color: var(--white);
+        filter: drop-shadow(0 5px var(--black));
+    }
+    /* 20%{
+        transform: translateX(-2px);
+    }
+    40%{
+        transform: translateX(2px);
+    }
+    60%{
+        transform: translateX(-2px);
+    }
+    80%{
+        transform: translateX(2px);
+    } */
+}
+
+@keyframes incorrectShake {
+    
+}
+
+.correct{
+    animation-name: correct;
+    animation-duration: .5s;
+    animation-fill-mode: forwards;
+}
+
+.incorrect{
+    animation-name: incorrect;
+    animation-duration: .5s;
+    animation-fill-mode: forwards;
+}
+
+#next{
+    background-color: var(--terminal-bg-color);
+    color: var(--terminal-font-color);
+}
+
+.gridQuiz{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    button{
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        font-size: large;
+        border: 2px dashed var(--black);
+        filter: drop-shadow(0 5px var(--black));
+        background-color: rgb(255, 195, 3);
+    }
+    
+    button:hover{
+        filter: drop-shadow(0 10px var(--black));
+        transform: translate(0, -5px);
+        background-color: hsl(46, 100%, 80%);
+    }
+    
+    button:active{
+        transform: translateY(5px);
+        filter: drop-shadow(0 5px);
+    }
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+    button{
+        width: 85%;
+        margin: 1em;
+    }
+}
+
+
+
+/* W MEMRISE for this great inspiration!!!! They just made me reverse engineer their website to make this. I was stupidly thinking I had to make vectors, and overlay them but it turned out way easier. */
+.keyGuide{
+    background-color: var(--black);
+    /* background-color: greenyellow; */
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    border-radius: 0.25rem;
+    color: var(--white);
+    flex-shrink: 0;
+    font-size: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    justify-content: center;
+    text-align: center;
+    position: absolute;
+    top: calc(50% - 0.75rem);
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .keyGuide{display: none;}
+}
+@media (max-width: 500px) {
+    button{font-size:5vw;}
+}
+
+.keyGuide svg{
+    width: .8em;
+}
+
+::selection {
+    background: #dbaf1e;
+    color: rgb(20, 15, 6);
+}
+
+/* Progress Bar */
+.progressbar{
+    position: fixed;
+    top:0;
+    width: 100vw;
+    background: hsl(40, 100%, 80%);
+    z-index: 999;
+    
+    height: 5px;
+}
+
+.progress{
+    background: hsl(40, 100%, 50%);
+    height: 5px;
+    animation-name: progress;
+    z-index: 1000;
+
+    animation-timeline: scroll(y);
+    
+}
+
+@keyframes progress {
+    from{ width: 0; }
+    to{ width: 100%; }
+}
+
+/* Inline References */
+.inlineref{
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: --terminal-bg-color;
+}
+
+/* Stampings */
+#stamp{
+    display: none;
+    p{
+        margin: 0.5em;
+    }
+    width: 500px;
+    z-index: 10001;
+    
+    animation: stamping;
+    animation-name: stamping;
+    animation-duration: 1s;
+    animation-direction: forward;
+    
+    font-family: "Black Ops One", system-ui;
+    font-size: 5em;
+
+    border: 10px solid var(--normal-font-color);
+    corner-shape: bevel;
+    border-radius: 0.5em;
+
+    transform: rotate(-15deg);
+}
+
+@keyframes stamping {
+    0%{
+        opacity: 0;
+    }
+    10%{
+        opacity: 10%;
+        transform: rotate(-30deg) scale(5);
+    } 100%{
+        opacity: 1;
+        transform: rotate(-15deg) scale(1);
+    }
+}
