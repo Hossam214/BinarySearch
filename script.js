@@ -202,11 +202,11 @@ function toggleNav(){
 }
 
 // Assisted by AI
-document.addEventListener("click", function(event) {
-    if ((!sidenav.contains(event.target) && !menuToggle.contains(event.target)) && sidenavOpen) {
-        toggleNav();
-    }
-});
+// document.addEventListener("click", function(event) {
+//     if ((!sidenav.contains(event.target) && !menuToggle.contains(event.target)) && sidenavOpen) {
+//         toggleNav();
+//     }
+// });
 // Till here
 
 function up(){
