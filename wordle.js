@@ -94,14 +94,40 @@ function type(character){
     }
 }
 
-function enter(){
+// Shoutout: https://dev.to/zxce3/implementing-delaysleep-in-javascript-with-promises-and-asyncawait-264
+function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function enter(){
     enteredword = word;
     if (validWords.has(enteredword)){
         for (let i = 1; i <= 5; i++){
             x = document.getElementById(attempts+1 + "_" + i)
+            // setTimeout(function() {
+            //     if (answer.includes(x.value)){
+            //         if (x.value == answer[i-1]){
+            //             x.classList.add("revealINPLACE");
+            //         } else{
+            //             x.classList.add("revealNOTINPLACE");
+            //         }
+            //     } else{
+            //         x.classList.add("revealNOTTHERE");
+            //     }
+            // }, 100);
             if (answer.includes(x.value)){
-                x.classList.add("revealINPLACE");
+                if (x.value == answer[i-1]){
+                    x.classList.add("revealINPLACE");
+                    document.getElementById(x.value).classList.add("revealINPLACE");
+                } else{
+                    x.classList.add("revealNOTINPLACE");
+                    document.getElementById(x.value).classList.add("revealNOTINPLACE");
+                }
+            } else{
+                x.classList.add("revealNOTTHERE");
+                document.getElementById(x.value).classList.add("revealNOTTHERE");
             }
+            await delay(75);
         }
         console.log("Found");
         clear();
@@ -148,8 +174,19 @@ function trombone(){
     alert("YOU SUCK");
 }
 
-function wrong(){
-    alert("Wrong Answer");
+async function wrong(){
+    console.log("Wrong Answer");
+    for (let i = 1; i < 6; i++){
+        document.getElementById((attempts+1) + "_" + (i)).classList.add("INVALID");
+        await delay(Math.floor(Math.random() * 150));
+        document.getElementById(attempts+1 + "_" + i).value = "";
+    }
+    clear();
+    
+    await delay(500);
+    for (let i = 1; i < 6; i++){
+        document.getElementById((attempts+1) + "_" + (i)).classList.remove("INVALID");
+    }
 }
 
 word = "";
