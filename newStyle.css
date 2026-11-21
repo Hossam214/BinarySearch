@@ -610,13 +610,13 @@ pre{
         font-weight: 800;
         font-size: larger;
         margin: 5px;
-        background-color: #818181;
+        background-color: #a0a0a0;
         border: 0;
         text-transform: uppercase;
         align-items: center;
         justify-content: center;
         text-align: center;
-        color: var(--normal-font-color);
+        color: var(--black);
     }
     #enter{
         width: auto;
@@ -634,21 +634,51 @@ pre{
 }
 
 @keyframes reveal {
-    from{ transform: rotateX(90deg); }
+    from{ transform: rotateX(90deg);}
     to{ transform: rotateX(0deg); }
 }
 
-@keyframes inPlace { to{ background-color: #45a70c; } }
+@keyframes inPlace { to{ background-color: #45a70c; border-color: #45a70c; color:var(--white);} }
 
-@keyframes notinPlace { to{ background-color: #f1c73c; color:var(--black); } }
+@keyframes notinPlace { to{ background-color: #f1c73c; border-color: #f1c73c; color:var(--black); } }
+
+@keyframes notThere { to{ background-color: #535151; border-color: #535151; color:var(--white); } }
+
+@keyframes invalidAnswer {
+    20%{
+        transform: translateX(random(1px,10px));
+    }
+    40%{
+        transform: translateX(random(-10px,-1px));
+    }
+    60%{
+        transform: translateX(random(1px,10px));
+    }
+    80%{
+        transform: translateX(random(-10px,-1px));
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
 
 .revealINPLACE{
     animation-name: reveal, inPlace;
-    animation-duration: 0.5s;
+    animation-duration: 1s;
     animation-fill-mode: forwards;
 }
 .revealNOTINPLACE{
     animation-name: reveal, notinPlace;
-    animation-duration: 0.5s;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+}
+.revealNOTTHERE{
+    animation-name: reveal, notThere;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+}
+.INVALID{
+    animation-name: reveal, invalidAnswer;
+    animation-duration: 1s;
     animation-fill-mode: forwards;
 }
