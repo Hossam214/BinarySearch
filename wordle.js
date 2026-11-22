@@ -18,6 +18,16 @@ async function loadWords(url, req) {
     if (req=="word"){
         answer = words[Math.floor(Math.random() * words.length)];
         console.log(answer);
+
+        for(let i = 0; i < 5; i++){
+            if (answer.split(answer[i]).length > 2){
+                console.log("To avoid duplicate letter conflicts the word is: ");
+                loadWords("common5letterWords", "word");
+                console.log("Yes, I'm that lazy, but hey it works, doesn't it?!");
+                break;
+            }
+        }
+
         return words[Math.floor(Math.random() * words.length)];
     } else{
         console.log()
@@ -28,7 +38,6 @@ async function loadWords(url, req) {
 
 answer = loadWords("common5letterWords", "word");
 loadWords("5letterWords", "");
-
 
 keyboardkeys = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
@@ -41,14 +50,6 @@ stringRows = ["firstRow", "secondRow", "thirdRow"];
 
 
 for (let r = 0; r < 3; r++) {
-    // if (r == 2){
-    //     x = document.createElement("button");
-    //     x.classList.add(stringRows[r]);
-    //     x.setAttribute("id", "del");
-    //     rows[r].appendChild(x);
-    //     x.innerHTML = "Delete";
-    //     x.addEventListener("click", () => clickType());
-    // }
     for (let i = 0; i < keyboardkeys[r].length; i++){
         x = document.createElement("button");
         x.classList.add(stringRows[r]);
@@ -57,14 +58,6 @@ for (let r = 0; r < 3; r++) {
         x.innerHTML = keyboardkeys[r][i];
         x.addEventListener("click", () => clickType());
     }
-    // if (r == 2){
-    //     x = document.createElement("button");
-    //     x.classList.add(stringRows[r]);
-    //     x.setAttribute("id", "enter");
-    //     rows[r].appendChild(x);
-    //     x.innerHTML = "Enter";
-    //     x.addEventListener("click", () => clickType());
-    // }
 }
 document.getElementById("del").addEventListener("click", () => clickType());
 
@@ -95,33 +88,37 @@ function type(character){
 }
 
 // Shoutout: https://dev.to/zxce3/implementing-delaysleep-in-javascript-with-promises-and-asyncawait-264
-function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
+function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+// SHOUTOUT: https://www.geeksforgeeks.org/javascript/javascript-program-to-print-all-duplicate-characters-in-a-string/
+// function printDupsUsingFilter(str) {
+//     let chars = str.split('');
+//     let duplicates = chars.filter((char, index, arr) => arr.indexOf(char) !== arr.lastIndexOf(char));
+//     let uniqueDups = new Set(duplicates);
+//     uniqueDups.forEach(char => {
+//         const count = str.split(char).length - 1;
+//         console.log(`${char}, count = ${count}`);
+//     });
+//     return uniqueDups;
+// }
 
 async function enter(){
     enteredword = word;
     if (validWords.has(enteredword)){
         for (let i = 1; i <= 5; i++){
             x = document.getElementById(attempts+1 + "_" + i)
-            // setTimeout(function() {
-            //     if (answer.includes(x.value)){
-            //         if (x.value == answer[i-1]){
-            //             x.classList.add("revealINPLACE");
-            //         } else{
-            //             x.classList.add("revealNOTINPLACE");
-            //         }
-            //     } else{
-            //         x.classList.add("revealNOTTHERE");
-            //     }
-            // }, 100);
+            // word="dried";
+            // dups = printDupsUsingFilter(word);
             if (answer.includes(x.value)){
                 if (x.value == answer[i-1]){
                     x.classList.add("revealINPLACE");
                     document.getElementById(x.value).classList.add("revealINPLACE");
+                    document.getElementById(x.value).classList.remove("revealNOTINPLACE");
+                    document.getElementById(x.value).classList.remove("revealNOTTHERE");
                 } else{
                     x.classList.add("revealNOTINPLACE");
                     document.getElementById(x.value).classList.add("revealNOTINPLACE");
+                    document.getElementById(x.value).classList.remove("revealNOTTHERE");
                 }
             } else{
                 x.classList.add("revealNOTTHERE");
@@ -176,16 +173,41 @@ function trombone(){
 
 async function wrong(){
     console.log("Wrong Answer");
+    let done = [];
     for (let i = 1; i < 6; i++){
-        document.getElementById((attempts+1) + "_" + (i)).classList.add("INVALID");
+        r = Math.floor(Math.random() * 5) + 1;
+        console.log("R " + r);
+        let iterations = 0;
+        while (document.getElementById(attempts+1 + "_" + r).value == " "){
+            console.log("R is invalid here: " + r);
+            r = Math.floor(Math.random() * 5) + 1;
+            console.log("new R " + r);
+            if (iterations == 20){
+                break;
+            }
+            iterations++;
+        }
+        done.push(r);
+        document.getElementById((attempts+1) + "_" + (r)).style.filter = "blur(20px)";
         await delay(Math.floor(Math.random() * 150));
-        document.getElementById(attempts+1 + "_" + i).value = "";
+        console.log("Removed: " + r);
+        document.getElementById(attempts+1 + "_" + r).value = " ";
+        document.querySelector(":root").style.setProperty("--randomrotation", Math.floor(Math.random() * 30) - 15);
+    } if (r.length != 6){
+        for (let i = 1; i < 6; i++){
+            document.getElementById((attempts+1) + "_" + (i)).style.filter = "blur(20px)";
+            console.log("Removed: " + i);
+            document.getElementById(attempts+1 + "_" + i).value = " ";
+            document.querySelector(":root").style.setProperty("--randomrotation", Math.floor(Math.random() * 30) - 15);
+        }
     }
     clear();
     
-    await delay(500);
+    await delay(750);
     for (let i = 1; i < 6; i++){
+        document.getElementById((attempts+1) + "_" + (i)).style.filter = "blur(0)";
         document.getElementById((attempts+1) + "_" + (i)).classList.remove("INVALID");
+        document.getElementById((attempts+1) + "_" + (i)).value = "";
     }
 }
 
@@ -194,7 +216,6 @@ enteredword="";
 
 window.addEventListener('keydown', (event) => {
     var keyValue = event.key;
-    // var codeValue = event.code;
     if (keyValue.toLowerCase() !== keyValue.toUpperCase()){ // Great idea from: https://shramko.dev/snippets/check-if-character-is-a-letter-in-javascript
         if (keyValue == "Backspace" || keyValue == "Delete"){
             deleter();

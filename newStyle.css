@@ -10,6 +10,7 @@
     --overlay-bg-color: #939eac;
     --terminal-bg-color: #2d3748;
     --terminal-font-color: whitesmoke;
+    --randomrotation: -20deg;
 }
 
 @property --gradient-angle {
@@ -589,6 +590,7 @@ pre{
         justify-content: center;
         text-align: center;
         color: var(--normal-font-color);
+        transition-duration: 1s;
     }
 
     input:focus{
@@ -627,9 +629,7 @@ pre{
         width: 50vw;
     }
     button:hover{
-        animation-name: reveal, notinPlace;
-        animation-duration: 0.5s;
-        animation-fill-mode: forwards;
+        background-color: #8d8d8d;
     }
 }
 
@@ -644,7 +644,7 @@ pre{
 
 @keyframes notThere { to{ background-color: #535151; border-color: #535151; color:var(--white); } }
 
-@keyframes invalidAnswer {
+/* @keyframes invalidAnswer {
     20%{
         transform: translateX(random(1px,10px));
     }
@@ -656,11 +656,23 @@ pre{
     }
     80%{
         transform: translateX(random(-10px,-1px));
-    }
+        }
     100%{
         transform: translateX(0);
     }
-}
+            
+            
+    to{
+        transform: rotate(calc(var(--randomrotation) * 1deg));
+    }
+
+    20%{
+        filter: blur(50px);
+    }
+    100%{
+        filter: blur(0);
+    }
+} */
 
 .revealINPLACE{
     animation-name: reveal, inPlace;
@@ -674,11 +686,6 @@ pre{
 }
 .revealNOTTHERE{
     animation-name: reveal, notThere;
-    animation-duration: 1s;
-    animation-fill-mode: forwards;
-}
-.INVALID{
-    animation-name: reveal, invalidAnswer;
     animation-duration: 1s;
     animation-fill-mode: forwards;
 }
