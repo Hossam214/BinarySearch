@@ -8,9 +8,12 @@
 <body>
     <div class="nighty"></div>
     <h1>UnWordle</h1>
-    <p>Feeling bored? Let's play a round of wordle!</p>
-    <p>Totally not the official Wordle game by The New York Times.</p>
+    <div style="padding-right: 50px;padding-left: 50px;">
+        <p>Feeling bored? Let's play a round of wordle!</p>
+        <p>Totally not the official Wordle game by The New York Times.</p></div>
 
+    <hr style="width: 75%; background-color: var(--normal-font-color); border-width: 2px;">
+    <p id="feedback"></p>
     <div id="wordle">
         <div id="attempt1"></div>
         <div id="attempt2"></div>
@@ -23,9 +26,17 @@
     <div id="keyboard">
         <div id="firstRow"></div>
         <div id="secondRow"></div>
-        <div id="thirdRow"></div>
-        <button id="del"><i class="fa-solid fa-delete-left"></i></button>
+        <div id="thirdRow"><button id="del"><i class="fa-solid fa-delete-left"></i></button></div>
     </div>
+    
+    <div id="myModal" class="modal">
+        <span class="close" style="position: fixed; top:10px; right: 10px;">&times;</span>
+        <h1 id="WIN"></h1>
+        <p id="verdict">Congrats.</p>
+        <p id="winin"></p>
+        <p>I know this looks boring but not sure what to put here?</p>
+    </div>
+    <br><br><br><br><br>
 
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="script.js"></script>
