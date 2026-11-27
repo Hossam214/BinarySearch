@@ -1,18 +1,24 @@
-Hello there..
+Hi. I recently finished a CP course, and unfortunately at the very beginning of it I was extremely overwhelmed, with the lessons. 
 
-Honestly this project is pretty much self-explanatory, but still let me tell you what it is about. 
+For that exact reason, I decided to make a platform like this, to save people like. It should basically a mixture between Duolingo's engagement, and GeeksForGeeks' content.
 
-I made this website, because I recently got into a C++ course about Competitive Programming fundamentals, so I decided to take this as an oppurtunity to make sure I really learned what was in the course, and didn't just skim it. So, I decided to explain it in a website, each concept alone. 
+Also, building this has already drastically improved by web development skills.
 
-Also, while I was in the course, many concepts felt too advanced in the beginning, which made me want to make sure I can make my explanation as easy and logical as possible. Obviously though, it is pretty hard to find out whether or not somebody who has never heard about these concepts, will manage to easily grasp them, with this website, but it's an attempt, and if you feel anything needs clarification, just send a message on GitHub, and I'll do my best.
+The website is pretty straightforward, but still, let's walk through it real quick.
 
-Even if, it just needed you to read it a few times, and then you got it. I want this as easy as possible for ANYONE.
+First, we have the [main page](https://binarysearch-three.vercel.app/)
+![alt text](./READMEImages/image-2.png)
+This is where you can access any other webpage (theoretically).
 
-Right now, we have the binary search page, lowerupperbound, prime numbers, the Sieve of Eratosthenes and obviously the index.html.
+In it are all the lessons, and also, it has your settings page. It's styling is bland, because it pretty much isn't styled yet. The first lessons are just as boring, but then you have [the sieve lesson](https://binarysearch-three.vercel.app/sieve.html) which is way more engaging, but obviously isn't perfect.
 
-Later, more should be added.
-Have fun then.
+Finally, we have a [wordle game](https://binarysearch-three.vercel.app/wordle.html), but that's not actually linked in the main page, so either open the normal page, and write manually /wordle.html, or open it from this link. I WILL add a link though, but it just isn't there yet.
 
-When you're done, go back and fire me an email at , to tell me your feedback. I really appreciate anything, since I am quite ambitious with this project, and it is far from finished.
+![alt text](./READMEImages/image.png)
 
-OK just open my vercel demo. That's it. 
+You can enter your guess with your keyboard, or the onscreen keyboard.
+
+![alt text](./READMEImages/image-1.png)
+
+Green letters, mean that is there correct place. Yellow means it is in the word but not in that exact location.
+
