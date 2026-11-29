@@ -2,14 +2,18 @@
 
 <head>
     <title>Lower vs Upper Bound</title>
-    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <div class="progresser"></div>    
     
     <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
         <div class="links">
             <a href="index.html">Home</a>
             <a href="#lowerboundexplanation">Lower Bound Introduction</a>
@@ -17,28 +21,21 @@
             <a href="#upperboundexplanation">Upper Bound Introduction</a>
             <a href="#upperboundcode">Upper Bound Implementation</a>
         </div>
-    </div>
-    <span onclick="toggleNav()" class="menu-toggle"><iframe src="https://lottie.host/embed/f01a5da4-c3ed-4c7b-a357-13aa20e68bb4/mJbVdVumg7.lottie"></iframe></span>
-    
+    </div>    
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
 
     <div class="main">
         <section id="start">
             <div id="start-content">
                 <h1>lower_bound vs upper_bound()</h1>
                 <div id="start-enter-button">
-                    <a href="#explanation">
+                    <a href="#lowerboundexplanation">
                         Click here to start learning
-                        <div id="lottieAnim">
-                            <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
-                            <dotlottie-wc src="https://lottie.host/d700508a-823e-4070-8089-dc0a08df1420/W5ry4aFqyL.lottie
-        " autoplay loop></dotlottie-wc>
-                        </div>
                     </a>
                 </div>
             </div>
         </section>
-
-        <div class="nighty"></div>
 
         <section class="explanation" id="lowerboundexplanation">
             <div id="explanation-pin" class="explanation-pin">
@@ -53,10 +50,10 @@
             <div id="explanation-pin2" class="explanation-pin">
                 <h1>Code</h1>
                 <p>This is the lower bound syntax.</p>
-                <pre>
-    vector<int> v = {10, 30, 31, 40}
-    int answer = *lower_bound(v.begin(), v.end(), 30);
-    </pre>
+                <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#E0F7FF">vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> v </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {</span><span style="color:#FFD95A">10</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">30</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">31</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">40</span><span style="color:#E0F7FF">}</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> answer </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#00D9FF;font-weight:bold"> *lower_bound</span><span style="color:#E0F7FF">(</span><span style="color:#B8D9EB">v</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">begin</span><span style="color:#E0F7FF">(), </span><span style="color:#B8D9EB">v</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">end</span><span style="color:#E0F7FF">(), </span><span style="color:#FFD95A">30</span><span style="color:#E0F7FF">);</span></span></code></pre>
+</div>
                 <p>Honestly, I recommend learning the basics of C++ if you haven't already, but I will still do my best to explain it to you as beginner-friendly way as possible</p>
                 <p>First of all, a vector. The function needs a vector to work properly. A vector is basically an array on steroids. It does not need a fixed size. Instead you can add or remove elements to and from it quite easily. Many C++ functions need a vector to work.</p>
                 <p>Lots of those functions though, do not return the straightforward answer. That's actually quite smart as we will see. Instead, they return an iterator. We do not typically use them as they are, and to access them, we use the dereference operator. It's job is to find the value that the iterator is pointing to. Imagine the function is a person, who solves equations. Instead of telling you the answer, he draws an arrow towards the answer. That is the iterator. With the arrow alone, you cannot make sense, but with the whole picture you see where the arrow is pointing and understand.</p>
@@ -70,8 +67,8 @@
 
         <section class="explanation" id="upperboundexplanation">
             <div id="explanation-pin" class="explanation-pin">
-                <p>Next, we'll take a look at the upper bound function</p>
-                <p>The upper bound is extremely similar to the lower bound..</p>The condition is different. In lower bound, the target can be equal to the output, while the upper bound cannot.
+                <p>The upper bound is extremely similar to the lower bound..</p>
+                <p>The condition is different. In lower bound, the target can be equal to the output, while the upper bound cannot.</p>
                 <p>The main difference is the first value that is greater than the target. </p>
                 <p>For example {1, 2, 3, 4, 5} upper_bound 3 is going to be 4</p>
             </div>
@@ -81,17 +78,15 @@
             <div id="explanation-pin2" class="explanation-pin">
                 <h1>Code</h1>
                 <p>This is the upper bound syntax.</p>
-                <pre>
-    vector<int> v = {10, 30, 31, 40}
-    int answer = *upper_bound(v.begin(), v.end(), 30);
-    </pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#E0F7FF">vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> v </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {</span><span style="color:#FFD95A">10</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">30</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">31</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">40</span><span style="color:#E0F7FF">}</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> answer </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#00D9FF;font-weight:bold"> *upper_bound</span><span style="color:#E0F7FF">(</span><span style="color:#B8D9EB">v</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">begin</span><span style="color:#E0F7FF">(), </span><span style="color:#B8D9EB">v</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">end</span><span style="color:#E0F7FF">(), </span><span style="color:#FFD95A">30</span><span style="color:#E0F7FF">);</span></span></code></pre>
+</div>
                 <p>As you saw, it the same idea, and syntax, but the result will be different (31).</p>
                 <p>Next you will solve a quiz to check your understanding..</p>
             </div>
         </section>
-
-        <button onclick="up()" id="up">UP</button>
-        <section class="explanation" id="upperlowerboundquiz">
+        <section class="explanation" id="upperlowerboundquiz" style="height: calc(100vw - 50px);">
             <ul>
                 <li class="JSquestionsarray">lower_bound(3) on {1,3,5,7,9}.<br>What is the result?</li>
                 <li class="JSquestionsarray">?_bound(66) on {30, 53, 65, 66, 70} is 66</li>
@@ -148,7 +143,8 @@
             </div>
         </section>
     </div>
-    
+
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="MCQQuiz.js"></script>
     <script src="script.js"></script>
 </body>

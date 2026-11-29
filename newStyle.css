@@ -64,7 +64,6 @@ h1{
 }
 
 section{
-    min-height: 100vh;
     padding: 2em;
     /* padding-top: 5em; */
     width: min(900px, 100%);
@@ -826,4 +825,19 @@ td:hover{
 
 tr:hover{
     background-color: #89b2e731;
+}
+
+#animation-section1{
+    min-height: 300px;
+    /* display:flex; */
+    justify-content: center;
+
+    #myLottieAnim{
+        background-color: hsl(45, 100%, 95%);
+        border-radius: 20px;
+    }
+}
+
+p{
+    margin-bottom: 2em;
 }
