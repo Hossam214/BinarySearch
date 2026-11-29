@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <head>
     <title>Prime Numbers</title>
-    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
     
@@ -14,21 +14,14 @@
             <div id="start-enter-button">
                 <a href="#primenumberexplanation">
                     Click here to start learning
-                    <div id="lottieAnim">
-                        <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
-                        <dotlottie-wc src="https://lottie.host/d700508a-823e-4070-8089-dc0a08df1420/W5ry4aFqyL.lottie
-    " autoplay loop></dotlottie-wc>
-                    </div>
                 </a>
             </div>
         </div>
     </section>
 
-    <button onclick="up()" id="up">UP</button>
-
     <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
         <div class="links">
-            <a href="index.html">Home</a>
             <a href="#primenumberexplanation">Prime Numbers Introduction</a>
             <a href="#primeusages">Usages</a>
             <a href="#primecountercode">Code v1</a>
@@ -39,7 +32,7 @@
             <a href="#Quiz">Quiz</a>
         </div>
     </div>
-    <span onclick="toggleNav()" class="menu-toggle"><iframe src="https://lottie.host/embed/f01a5da4-c3ed-4c7b-a357-13aa20e68bb4/mJbVdVumg7.lottie"></iframe></span>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
         
 
     <section class="explanation" id="primenumberexplanation">
@@ -75,21 +68,22 @@
         <div id="explanation-pin2" class="explanation-pin">
             <h1>Code</h1>
             <p>First of all the code for the user input.</p>
-            <pre>
-int x;
-cin << x;</pre>
-            <p>Now, the user inputs a number and is stored in x, as an integer.</p>
-            <p>Now the logic behind the following code will be using a simple approach, which is to check if x can be divided by any of the number smallers than it. If yes, it is composite, if no, it is prime.</p>
-            <pre>
-bool prime = true;
-for (int i = 0; i < x; i++){
-    if (x % i == 0) {
-        prime = false;
-        break;
-    }
-}
-cout << prime ? "Prime" : "Composite"; // You can ignore this line, it just outputs prime if it prime == true, and composite if prime == false. It's called a ternary operator by the way.
-</pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">cin </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> x;</span><span style="color:#00D9FF;font-weight:bold">&#x3C;/</span><span style="color:#E0F7FF">pre</span><span style="color:#00D9FF;font-weight:bold">></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">            &#x3C;</span><span style="color:#E0F7FF">p</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF">Now, the user inputs a number </span><span style="color:#00D9FF;font-weight:bold">and</span><span style="color:#E0F7FF"> is stored in x, as an integer.</span><span style="color:#00D9FF;font-weight:bold">&#x3C;/</span><span style="color:#E0F7FF">p</span><span style="color:#00D9FF;font-weight:bold">></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">            &#x3C;</span><span style="color:#E0F7FF">p</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF">Now the logic behind the following code will be </span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#E0F7FF"> a simple approach, which is to check </span><span style="color:#00D9FF;font-weight:bold">if</span><span style="color:#E0F7FF"> x can be divided by any of the number smallers than </span><span style="color:#B8D9EB">it</span><span style="color:#E0F7FF">. </span><span style="color:#B8D9EB">If</span><span style="color:#E0F7FF"> yes, it is composite, </span><span style="color:#00D9FF;font-weight:bold">if</span><span style="color:#E0F7FF"> no, it is prime.</span><span style="color:#00D9FF;font-weight:bold">&#x3C;/</span><span style="color:#E0F7FF">p</span><span style="color:#00D9FF;font-weight:bold">></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">            &#x3C;</span><span style="color:#E0F7FF">pre</span><span style="color:#00D9FF;font-weight:bold">></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">bool</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> true</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#E0F7FF">        prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> false</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        break</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span><span style="color:#E0F7FF">cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">?</span><span style="color:#00FF9F"> "Prime"</span><span style="color:#00D9FF;font-weight:bold"> :</span><span style="color:#00FF9F"> "Composite"</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // You can ignore this line, it just outputs prime if it prime == true, and composite if prime == false. It's called a ternary operator by the way.</span></span>
+<span></span></code></pre>
+</div>
             <p>Now, that would certainly work just fine for small numbers, because it will only need a limited number of checks to do, and will occasionally finish early, because of the break (it stops the loop, when the condition is met), but this is unnecessarily slow.</p>
         </div>
     </section>
@@ -101,16 +95,17 @@ cout << prime ? "Prime" : "Composite"; // You can ignore this line, it just outp
             <p>The answer lies in the square root of x. The square root is the number that when multiplied by itself, will result in x. For example for 4 it is 2, for 9 it is 3 and so on. Now, mathematically, that has to be the point where any number will be from the bigger numbers, and those aren't worth checking, because we have already checked their pairs, the smaller numbers.</p>
             <p>The thing is though, using the square root can be quite a hassle in C++, since it takes time, so a faster way would be to do the opposite</p>
             <p>i * i  <= x. If you think it through, you will notice that i will never pass the square root.</p>
-            <pre>
-bool prime = true;
-for (int i = 2; i * i <= x; i++){
-    if (x % i == 0) {
-        prime = false;
-        break;
-    }
-}
-cout << prime ? "Prime" : "Composite"; // You can ignore this line, it just outputs prime if it prime == true, and composite if prime == false. It's called a ternary operator by the way.
-</pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">bool</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> true</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">*</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;=</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#E0F7FF">        prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> false</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        break</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span><span style="color:#E0F7FF">cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">?</span><span style="color:#00FF9F"> "Prime"</span><span style="color:#00D9FF;font-weight:bold"> :</span><span style="color:#00FF9F"> "Composite"</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // You can ignore this line, it just outputs prime if it prime == true, and composite if prime == false. It's called a ternary operator by the way.</span></span>
+<span></span></code></pre>
+</div>
             <p>Using the exact same code, with just that change, makes a HUGE time difference, but we can still improve more.</p>
             <p>Next lesson we will discuss the Sieve of Eratosthenes, an ancient method that's whole purpose is to find the prime numbers in a range.</p>
         </div>
@@ -123,18 +118,18 @@ cout << prime ? "Prime" : "Composite"; // You can ignore this line, it just outp
             <p>This is why we have to use functions. <i>We don't really have to, but it will make the code way more readable.</i> Functions are pretty much anything you see with two parantheses after it. Some are builtin, and others can be userdefined, but they are the same idea. You have all this code, that you want to reuse, so you make a function and call it, instead of copying and pasting all this code.</p>
             <p>For our task, we have to make a function with our previous code to check if a number is prime, then return if it is.</p>
             <p>Let's try it out:</p>
-<pre>
-bool prime(int x){
-    bool prime = true;
-    for (int i = 2; i * i <= x; i++){
-        if (x % i == 0) {
-            prime = false;
-            break;
-        }
-    }
-    return prime;
-}
-</pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">bool</span><span style="color:#00D9FF;font-weight:bold"> prime</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    bool</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> true</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">*</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;=</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        if</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#E0F7FF">            prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> false</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">            break</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">        }</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> prime;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
         <p>Don't worry the code we added is really simple. The first line is function declaration (we have to add the return type in this case a boolean, but it is often void, which returns nothing), and since we have to have input, we added an arguement (int x). In the end, we added a line (return prime) to return the result after finding it.</p>
         </div>
     </section>
@@ -142,11 +137,11 @@ bool prime(int x){
     <section class="explanation" id="forLoop">
         <div id="explanation-pin2" class="explanation-pin">
             <h1>For Loop</h1>
-            <p>Now, we just want to put it in a loop. Previously, we used a while loop, but here a for loop would be more suitable. <i>Btw, a for loop COULD be used as a while loop, and vice versa, but it simply isn't ideal. Like you could do a while loop that adds an iterator, instead of for, but WHY!? You could also add a condition to a for loop, instead of adding every time, but it's simply ridiculous (*>﹏<*)</i></p>
+            <p>Now, we just want to put it in a loop. Previously, we used a while loop, but here a for loop would be more suitable. <i>Btw, a for loop COULD be used as a while loop, and vice versa, but it simply isn't ideal. Like you could do a while loop that adds an iterator, instead of for, but WHY!? You could also add a condition to a for loop, instead of adding every time, but it's simply ridiculous >_&lt; </i></p>
             <p>We also used a for loop in the previous function but since it wasn't explained, this is the perfect opportunity to explain it.</p>
             <p>Declaring a for loop needs 3 things. First, we declare the iterator (usually called i but you could call it breakingBad if you want). Secondly, we need a condition, for example i < 8. The loop will work as long is i < 8. Finally, we add the increment line (not necessarily increment as we will see). This is typically i++, but if you <i>really</i> want, you could just go i-- or i+=5 etc.</p>
             <p>Here is the syntax for a for loop.</p>
-            <pre>for (int i = 0; i < maxNumber; i++) {whatever will be looped}</pre>
+            <div style="max-width:100%;overflow:auto"><pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> maxNumber; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">) {whatever will be looped}</span></span></code></pre></div>
             <p>One thing to remember is that i here will start at 0 at end at (maxNumber - 1). If maxNumber is 5, and i = 5, then the condition would be false, and it will stop iterating.</p>
             <p>What if you need a normal counter though? Well there are 2 ways</p>
             <p>- Either you just call i + 1 instead of i</p>
@@ -160,35 +155,36 @@ bool prime(int x){
             <h1>Final Code</h1>
             <p>Now, let's put everything together.</p>
             <p>First we need our function, then in the main code, we will take input, and loop based on it. Finally we output the number of prime numbers.</p>
-            <pre>
-#include &ltiostream>
-using namespace std;
-
-bool prime(int x){
-    bool prime = true;
-    for (int i = 2; i * i <= x; i++){
-        if (x % i == 0) {
-            prime = false;
-            break;
-        }
-    }
-    return prime;
-}
-
-int main(){
-    cout << "Enter your number" << endl;
-    int x; cin >> x;
-    int primeNo = 0; 
-    for (int i = 2; i < x; i++){
-        if (prime(i)) {primeNo++;}
-    }
-    cout << "There are " << primeNo << " prime numbers between 0 and " << x << " (not including x)";
-}</pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#B8D9EB">#include</span><span style="color:#00D9FF;font-weight:bold"> &amp;</span><span style="color:#E0F7FF">ltiostream</span><span style="color:#00D9FF;font-weight:bold">&gt;</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">bool</span><span style="color:#00D9FF;font-weight:bold"> prime</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    bool</span><span style="color:#E0F7FF"> prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> true</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">*</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">&lt;=</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        if</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#E0F7FF">            prime </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FF9D5A"> false</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">            break</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">        }</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> prime;</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&lt;&lt;</span><span style="color:#00FF9F"> "Enter your number"</span><span style="color:#00D9FF;font-weight:bold"> &lt;&lt;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> x; cin </span><span style="color:#00D9FF;font-weight:bold">&gt;&gt;</span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> primeNo </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; </span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&lt;</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        if</span><span style="color:#E0F7FF"> (</span><span style="color:#00D9FF;font-weight:bold">prime</span><span style="color:#E0F7FF">(i)) {primeNo</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">;}</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&lt;&lt;</span><span style="color:#00FF9F"> "There are "</span><span style="color:#00D9FF;font-weight:bold"> &lt;&lt;</span><span style="color:#E0F7FF"> primeNo </span><span style="color:#00D9FF;font-weight:bold">&lt;&lt;</span><span style="color:#00FF9F"> " prime numbers between 0 and "</span><span style="color:#00D9FF;font-weight:bold"> &lt;&lt;</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">&lt;&lt;</span><span style="color:#00FF9F"> " (not including x)"</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
             <p>The things we added here different are mainly aesthetics, like endl, which adds a new line. As for the first two lines they are for the code to run, as we explained before</p>
         </div>
     </section>
 
-    <section class="explanation" id="upperlowerboundquiz">
+    <section class="explanation quiz" id="upperlowerboundquiz">
         <ul>
             <li class="JSquestionsarray">Which number is prime?</li>
             <li class="JSquestionsarray">Which number is prime?</li>
@@ -259,7 +255,8 @@ int main(){
             <p id="feedback"></p>
         </div>
     </section>
-
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="MCQQuiz.js"></script>
     <script src="script.js"></script>
 </body>

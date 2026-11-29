@@ -1,2 +1,1 @@
-vector<int> v = {10, 30, 31, 40}
-int answer = *upper_bound(v.begin(), v.end(), 30);
+for (int i = 0; i < maxNumber; i++) {whatever will be looped}

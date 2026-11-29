@@ -841,3 +841,7 @@ tr:hover{
 p{
     margin-bottom: 2em;
 }
+
+.quiz{
+    height: calc(100vw - 50px);
+}
