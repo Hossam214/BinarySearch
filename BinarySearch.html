@@ -5,8 +5,7 @@
     <!-- <link rel="stylesheet" href="Style.css"> -->
     <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
-    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Black+Ops+One&family=Jockey+One&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tilt+Neon&family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
     
@@ -20,8 +19,6 @@
                         Click here to start learning
                         <div id="lottieAnim">
                             <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
-                            <dotlottie-wc src="https://lottie.host/d700508a-823e-4070-8089-dc0a08df1420/W5ry4aFqyL.lottie
-        " autoplay loop></dotlottie-wc>
                         </div>
                     </a>
                 </div>
@@ -104,69 +101,68 @@
                 <p>After all, that is why you're here in the first place.</p>
                 <p>For this demo, we will use C++ as the language, but it works in basically any other language as well, since it is a logical concept and not a C++ specific thing.</p>
                 <p>First we have to make our variables:</p>
-                <pre>array<int, 8> arr = {1,3,5,7,9,11,13, 15}; <br>int target = 6; <i>// We aim to get the highest number lower than or equal to this "target"</i><br>int l = 0; <i>// This is the leftmost possible element (the start element)</i><br>int r = arr.size()-1; <i>// This is the rightmost possible element (last element in array). We decrement it by 1, because the index is from 0 to the size - 1</i><br>int m; <i>// This will later be used as the median</i><br>int ans = -1; <i>// This is the answer. It is set at -1 so that if it doesn't change we can tell there was no possible element in the array</i></pre>
+                <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#E0F7FF">array arr </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">3</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">5</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">7</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">9</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">11</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">13</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">15</span><span style="color:#E0F7FF">}; </span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> target </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 6</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // We aim to get the highest number lower than or equal to this "target"</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> l </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // This is the leftmost possible element (the start element)</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> r </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()</span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // This is the rightmost possible element (last element in array). We decrement it by 1, because the index is from 0 to the size - 1</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> m;</span><span style="color:#4D7A9F;font-style:italic"> // This will later be used as the median</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> ans </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#00D9FF;font-weight:bold"> -</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">;</span><span style="color:#4D7A9F;font-style:italic"> // This is the answer. It is set at -1 so that if it doesn't change we can tell there was no possible element in the array</span></span>
+<span></span></code></pre>
+</div>
                 <p>Now, that we have our variables ready, it's time to start the actual code.</p>
                 <p>We will be using a while loop, since the while loop's purpose, is to keep repeating the code until a condition becomes true. In this case, we will NOT loop till there is only one element left, because that would not be ideal. Logically though, it still is the same</p>
                 <p>That is why we will use the condition l <= r, since l should never be more than r normally, and then we are finished, we simply change l's value to be higher, or decrease r's value.</p>
                 <p>Let's take a look:</p>
-                <pre>
-    while (l <= r){
-        m = (l + r) / 2; <i>// In the first iteration, l = 0, r = 7, m = 7/2 = 3 (since c++ rounds down for integers)</i>
-        if (arr[m] > target){
-            r = m - 1; <i>// This changes the end of the list to be right before the median. Why? Because the median was bigger than the target, therfore the answer is in the first half.</i>
-        } else{
-            ans = arr[m];
-            l = m + 1; <i> // Same idea, but the other way. This time the median was less than or equal to the target, which means, it must be the median or in the other half.</i>
-        }
-    }
-    </pre>
-                <p>Now, that the logic is fine, we can now output the answer.</p>
-                <p>First though, we have to check if the answer is still -1. If so, then the search failed to find an answer. If the answer is not -1 though, then we should just output the answer.</p>
-                <br><p>Let's write the last part of the code then:</p>
-                <pre>
-    if (ans == -1) { // No answer found
-        cout << "No answer found in the list";
-    } else {
-        cout << ans;
-    }
-                </pre>
+                <div style="max-width:100%;overflow:auto">
+                <div style="max-width:100%;overflow:auto">
+                <pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">while</span><span style="color:#E0F7FF"> (l </span><span style="color:#00D9FF;font-weight:bold">&#x3C;=</span><span style="color:#E0F7FF"> r){</span></span>
+<span><span style="color:#E0F7FF">    m </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> (l </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#E0F7FF"> r) </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF">i</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#4D7A9F;font-style:italic">// In the first iteration, l = 0, r = 7, m = 7/2 = 3 (since c++ rounds down for integers)&#x3C;/i></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[m] </span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> target){</span></span>
+<span><span style="color:#E0F7FF">        r </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> m </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">; </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF">i</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#4D7A9F;font-style:italic">// This changes the end of the list to be right before the median. Why? Because the median was bigger than the target, therfore the answer is in the first half.&#x3C;/i></span></span>
+<span><span style="color:#E0F7FF">    } </span><span style="color:#00D9FF;font-weight:bold">else</span><span style="color:#E0F7FF">{</span></span>
+<span><span style="color:#E0F7FF">        ans </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">[m];</span></span>
+<span><span style="color:#E0F7FF">        l </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> m </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">; </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF">i</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#4D7A9F;font-style:italic"> // Same idea, but the other way. This time the median was less than or equal to the target, which means, it must be the median or in the other half.&#x3C;/i></span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+                </div>
 
                 <p><strong>GREAT!!</strong> Now, we have the whole code. If we try it out it will output 5, which is indeed the highest number in the array that is less than or equal to 6.</p>
                 <p>If you want to run it yourself here is the code, with all the extra things that C++ needs.</p>
-                <pre>
-    #include &lt;iostream>
-    #include &lt;array>
-
-    using namespace std;
-
-
-    int main() {
-        array<int, 8> arr = {1,3,5,7,9,11,13, 15}; 
-        int target = 6;
-        int l = 0; 
-        int r = arr.size() - 1; 
-        int m; 
-        int ans = -1; 
-
-        while (l <= r){
-            m = (l + r) / 2; 
-            if (arr[m] > target){
-                r = m - 1;
-            } else{
-                ans = arr[m];
-                l = m + 1; 
-            }
-        }
-
-        if (ans == -1) { // No answer found
-            cout << "No answer found in the list";
-        } else {
-            cout << ans;
-        }
-        
-                    
-    }
-                </pre>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;array></span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">() {</span></span>
+<span><span style="color:#E0F7FF">    array arr </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">3</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">5</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">7</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">9</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">11</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">13</span><span style="color:#E0F7FF">, </span><span style="color:#FFD95A">15</span><span style="color:#E0F7FF">}; </span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> target </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 6</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> l </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; </span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> r </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">; </span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> m; </span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> ans </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#00D9FF;font-weight:bold"> -</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">; </span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    while</span><span style="color:#E0F7FF"> (l </span><span style="color:#00D9FF;font-weight:bold">&#x3C;=</span><span style="color:#E0F7FF"> r){</span></span>
+<span><span style="color:#E0F7FF">        m </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> (l </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#E0F7FF"> r) </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; </span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        if</span><span style="color:#E0F7FF"> (</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[m] </span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> target){</span></span>
+<span><span style="color:#E0F7FF">            r </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> m </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">        } </span><span style="color:#00D9FF;font-weight:bold">else</span><span style="color:#E0F7FF">{</span></span>
+<span><span style="color:#E0F7FF">            ans </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">[m];</span></span>
+<span><span style="color:#E0F7FF">            l </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> m </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">; </span></span>
+<span><span style="color:#E0F7FF">        }</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (ans </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#00D9FF;font-weight:bold"> -</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">) {</span><span style="color:#4D7A9F;font-style:italic"> // No answer found</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "No answer found in the list"</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    } </span><span style="color:#00D9FF;font-weight:bold">else</span><span style="color:#E0F7FF"> {</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> ans;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">    </span></span>
+<span><span style="color:#E0F7FF">                </span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
                 <pre>>> 5 </pre>
             </div>
 

@@ -42,7 +42,7 @@ a, button, input, span{
 }
 
 body{
-    text-align: center;
+    text-align: left;
     color: var(--normal-font-color);
     background-color: var(--normal-bg-color);
     font-family: "Poppins", sans-serif;
@@ -66,10 +66,14 @@ h1{
 section{
     min-height: 100vh;
     padding: 2em;
-    padding-top: 5em;
+    /* padding-top: 5em; */
     width: min(900px, 100%);
     margin-left: auto;
     margin-right: auto;
+}
+
+img{
+    width: min(900px, 100%);
 }
 
 /* Stupid me wrote nthchild. Anyway, so AI caught this. */
@@ -104,6 +108,7 @@ section:nth-of-type(even){background-color: var(--other-bg-color);}
     height: 100vh;
     width: 100%;
     box-sizing: border-box;
+    text-align: center;
     
     a{
         margin-bottom: 2em;
@@ -140,14 +145,15 @@ section:nth-of-type(even){background-color: var(--other-bg-color);}
 
 /* Button & Input Styling */
 
-/* input,  */
+input, 
 button{
     border-radius: 10px;
     padding: 1em;
     width: 100%;
     margin: 1em 0 1em 0;
-    font-family: "VT323", monospace;
-    font-size: larger;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    border: 1px solid var(--black);
 }
 
 /* UP Button Styling */
@@ -395,18 +401,6 @@ pre{
         color: var(--white);
         filter: drop-shadow(0 5px var(--black));
     }
-    /* 20%{
-        transform: translateX(-2px);
-    }
-    40%{
-        transform: translateX(2px);
-    }
-    60%{
-        transform: translateX(-2px);
-    }
-    80%{
-        transform: translateX(2px);
-    } */
 }
 
 @keyframes incorrectShake {
@@ -628,25 +622,6 @@ pre{
         text-align: center;
         color: var(--black);
     }
-    /* button {
-        border-radius: 3em;
-        corner-shape: squircle;
-        padding: 0;
-        width: 10%;
-        max-width: 3em;
-        font-family: "Poppins", sans-serif;
-        font-weight: 800;
-        font-size: 1.2em;
-        margin: 5px;
-        background-color: var(--other-bg-color);
-        border: 2px solid var(--other-bg-color);
-        text-transform: uppercase;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        color: var(--normal-font-color);
-        transition-duration: 1s;
-    } */
     #enter{
         width: auto;
         padding-right: 1em;
@@ -670,36 +645,6 @@ pre{
 @keyframes notinPlace { to{ background-color: #f1c73c; border-color: #f1c73c; color:var(--black); } }
 
 @keyframes notThere { to{ background-color: #535151; border-color: #535151; color:var(--white); } }
-
-/* @keyframes invalidAnswer {
-    20%{
-        transform: translateX(random(1px,10px));
-    }
-    40%{
-        transform: translateX(random(-10px,-1px));
-    }
-    60%{
-        transform: translateX(random(1px,10px));
-    }
-    80%{
-        transform: translateX(random(-10px,-1px));
-        }
-    100%{
-        transform: translateX(0);
-    }
-            
-            
-    to{
-        transform: rotate(calc(var(--randomrotation) * 1deg));
-    }
-
-    20%{
-        filter: blur(50px);
-    }
-    100%{
-        filter: blur(0);
-    }
-} */
 
 .revealINPLACE{
     animation-name: reveal, inPlace;
@@ -732,16 +677,6 @@ pre{
     display: flex;
     flex-direction: column;
 }
-
-/* Modal Content/Box */
-/* .modal-content {
-    background-color: var(--normal-background-color);
-    margin: 50% 50%;
-    padding: 20px;
-    width: 50vh;
-    border: 2px solid brown;
-} */
-
 /* The Close Button */
 .close {
     color: #aaa;
@@ -758,4 +693,137 @@ pre{
 
 #feedback{
     transition-duration: 500ms;
+    font-weight: 300;
+    font-size: 1em;
+}
+
+#result{
+    text-align: center;
+}
+
+/* Demo code by AI */
+
+.binary-demo {
+    width: min(900px, 100%);
+    /* text-align: center; */
+}
+
+.binary-demo h2 {
+    font-size: 3em;
+    margin-bottom: 0.2em;
+}
+
+.demo-subtitle {
+    margin-bottom: 3em;
+    color: #59677f;
+}
+
+.demo-array {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2em 0;
+}
+
+.demo-number {
+    width: clamp(36px, 7vw, 70px);
+    height: clamp(42px, 7vw, 65px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #fffeb8;
+    border-radius: 12px;
+    background:var(--normal-bg-color);;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    font-family: "Poppins", sans-serif;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+.demo-number.active {
+    background: #ffe799;
+    border-color: #ffc303;
+    color: black;
+    transform: translateY(-8px);
+}
+
+.demo-number.valid {
+    background: #c9f1e2;
+    border-color: #36ae88;
+    color: #176b52;
+}
+
+.demo-number.removed {
+    opacity: 0.25;
+    filter: drop-shadow(0 0);
+    background: #cbd5e1;
+    border-color: #cbd5e1;
+    transform: scale(0.92);
+}
+
+#demo-step {
+    min-height: 3em;
+    margin: 2em auto;
+    max-width: 600px;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.demo-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.demo-controls button:disabled {
+    opacity: 1;
+    background-color: #d1d5db;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+#demo-progress {
+    color: #59677f;
+    font-size: 0.9rem;
+    margin-top: 1.5em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .demo-number {
+        transition: none;
+    }
+}
+
+/* End of AI */
+
+.demo-controls button {
+    border-width: 2px;
+}
+
+td {
+    border-bottom: 1px solid var(--normal-font-color);
+    border-right: 1px solid var(--normal-font-color);
+    padding: .5em;
+    font-size: clamp(10px, 100%, 3.5vw);
+}
+
+table{
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+td:hover{
+    background-color: #89b2e731;
+}
+
+tr:hover{
+    background-color: #89b2e731;
 }
