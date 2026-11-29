@@ -2,7 +2,8 @@
 
 <head>
     <title>Binary Search</title>
-    <link rel="stylesheet" href="Style.css">
+    <!-- <link rel="stylesheet" href="Style.css"> -->
+    <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
     
@@ -28,20 +29,12 @@
         </section>
 
         <div class="nighty"></div>
-        <button onclick="up()" id="up">UP</button>
-
-        <!-- <ul id="navbar">
-            <li><a href="index.html">Home</a></li>
-            <li><a href=#explanation>Explanation</a></li>
-            <li><a href=#animation-section>Demo</a></li>
-            <li><a href=#code>Code</a></li>
-            <li><a href=#efficiency>Efficiency</a></li>
-            <li><a href=#binarysearchquiz>Quiz</a></li>
-        </ul> -->
-
+        <div id="upDIV"></div>
+        <div id="progresser"></div>
+        
         <div class="sidenav" id="menucontainer">
+            <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
             <div class="links">
-                <a href="index.html">Home</a>
                 <a href=#explanation>Explanation</a>
                 <a href=#animation-section>Demo</a>
                 <a href=#code>Code</a>
@@ -49,7 +42,7 @@
                 <a href=#binarysearchquiz>Quiz</a>
             </div>
         </div>
-        <span onclick="toggleNav()" class="menu-toggle"><iframe src="https://lottie.host/embed/f01a5da4-c3ed-4c7b-a357-13aa20e68bb4/mJbVdVumg7.lottie"></iframe></span>
+        <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
         
                 
             
@@ -263,5 +256,6 @@
     </div>
     
     <script src="script.js"></script>
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="TextQuiz.js"></script>
 </body>

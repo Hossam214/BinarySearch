@@ -202,14 +202,20 @@ function toggleNav(){
 }
 
 // Assisted by AI
-// document.addEventListener("click", function(event) {
-//     if ((!sidenav.contains(event.target) && !menuToggle.contains(event.target)) && sidenavOpen) {
-//         toggleNav();
-//     }
-// });
+document.addEventListener("click", function(event) {
+    if ((!sidenav.contains(event.target) && !menuToggle.contains(event.target)) && sidenavOpen) {
+        toggleNav();
+    }
+});
 // Till here
 
 function up(){
     // credit: https://iamdustan.com/smoothscroll/
     window.scroll({ top: 0, left: 0, behavior: 'smooth' });
 }
+
+const upDIV = document.querySelector(".upDIV");
+upDIV.innerHTML = '<button onclick="up()" id="up"><i class="fa-solid fa-circle-chevron-up"></i></button>';
+
+const progresser = document.querySelector(".progresser");
+progresser.innerHTML = '<div class="progressbar"><div class="progress"></div></div>';
