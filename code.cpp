@@ -1,1 +1,2 @@
-for (int i = 0; i < maxNumber; i++) {whatever will be looped}
+>> 10
+>> 2 2 5 5

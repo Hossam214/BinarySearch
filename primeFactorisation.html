@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<head>
+    <title>Prime Factorisation</title>
+    <!-- <link rel="stylesheet" href="Style.css"> -->
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Black+Ops+One&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="nighty"></div>
+    <div class="progresser"></div>
+    <div class="upDIV"></div>
+
+    <div id="bodyid">
+        <section id="start">
+            <div id="start-content">
+                <h1>Prime Factorisation</h1>
+                <div id="start-enter-button">
+                    <a href="#intro">
+                        Click here to start learning
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="sidenav" id="menucontainer">
+            <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+            <div class="links">
+                <a href="#intro">Eratosthenes Introduction</a>
+            </div>
+        </div>
+        <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
+        <section class="explanation" id="intro">
+            <div class="explanation-pin " id="explanation-pin">
+                <div>
+                    <p>Prime factorisation is basically the continuation for the previous lesson</p>
+                    <p>That means that the usecase will be pretty much the same. For example, one usecase is RSA, another is error correction. Also, another use that was NOT used in last lesson, is cryptocurrency mining. Crypto currencies include bitcoin, ethereum, dogecoin, etc. These currencies can be mined by solving hash functions, that usually rely on prime number properties</p>
+                    <p>In this lesson we will explore how to do prime factorisation using an algorithm.</p>
+                    <p>By the way, one unconventional method, would be to give it to your siblings to solve their homeworks with. This is guaranteed to make you look like a nerdy brother.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <div id="explanation-pin" class="figurebytext explanation-pin">
+                <div class="figure">
+                    <video style="width: min(100%, 400px); height: auto;" autoplay loop muted>
+                        <!-- For some RIDICULOUS reason, it needed the muted tag to play. I have no idea why, it's just ridiculous. Unfortunately that was my first AI usage this week. -->
+                        <source src="https://cdn.hackclub.com/01a22948-c066-78d3-9c5c-3fba6bd71fad/primefactorisation.mp4" type="video/mp4"> 
+                    </video>
+                </div>
+
+                <div class="text">
+                    <p>But first before making the code, let's take a look at this quick animation. </p>
+                    <p>The animation <i>should</i> explain prime factorisation assuming you have never heard of it before.</p>
+                    <p>Basically, the highlighted numbers at the end are the prime factors of the number.</p>
+                    <p>We can obviously do this with any number as well.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="explanation quiz" id="code">
+            <div id="explanation-pin" class="figurebytext explanation-pin">
+                <div class="text">
+                    <p>Now let's do that in code.</p>
+                    <p>As usual we write the normal iostream headers, and since we will be using vectors, the vector header as well.</p>
+                    <p>We then make a function that will return a vector. As we know already, vectors always have a specified data type, so we will declare it as int. It takes one arguement, which is the maximum number to check, also an int.</p>
+                    <p>Inside the function, we have a vector, that will store all the factors.</p>
+                    <p>Now, here we just checked if it was even or not, because a lot of numbers are factored by 2 anyway.</p>
+                    <p>We certainly could have done it with a sieve, but perhaps that would not be as efficient as this for smaller numbers. For huge numbers though, then a sieve certainly is the best option.</p>
+                    <p>So if it is even, we add 2 as a factor, and proceed to check the remaining number. If it isn't even, then we just search for the first prime number, that will be divisible.</p>
+                    <p>At the end of the function, we need to check that the remaining number is greater than 2, because if it is, then we need to add it. For example, if n is 7, then there won't be factors, and it should be added as it is.</p>
+                    <p>Finally, we just have to call the vector in int main(), with any number provided by the user.</p>
+                </div>
+                <div class="figure">
+<div style="max-width:100%;overflow:auto">
+<p style="font-family:inherit;margin:0 0 0.25em"><strong>primeFactors.cpp</strong></p>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#7AF0FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;vector></span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">using</span><span style="color:#5AD4FF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF">> </span><span style="color:#7AF0FF;font-weight:bold">primeFactors</span><span style="color:#E0F7FF">(</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> n</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#7AF0FF;font-weight:bold">&#x3C;</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#7AF0FF;font-weight:bold">></span><span style="color:#E0F7FF">factors;</span></span>
+<span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    while</span><span style="color:#E0F7FF"> (n</span><span style="color:#7AF0FF;font-weight:bold">%</span><span style="color:#FFD95A">2</span><span style="color:#7AF0FF;font-weight:bold"> ==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#B8D9EB">        factors</span><span style="color:#E0F7FF">.</span><span style="color:#7AF0FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(</span><span style="color:#FFD95A">2</span><span style="color:#E0F7FF">);</span></span>
+<span><span style="color:#E0F7FF">        n </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> n</span><span style="color:#7AF0FF;font-weight:bold">/</span><span style="color:#FFD95A">2</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 3</span><span style="color:#E0F7FF">; i </span><span style="color:#7AF0FF;font-weight:bold">*</span><span style="color:#E0F7FF"> i </span><span style="color:#7AF0FF;font-weight:bold">&#x3C;=</span><span style="color:#E0F7FF"> n; i </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> i</span><span style="color:#7AF0FF;font-weight:bold">+</span><span style="color:#FFD95A">2</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">        while</span><span style="color:#E0F7FF"> (n</span><span style="color:#7AF0FF;font-weight:bold">%</span><span style="color:#E0F7FF">i </span><span style="color:#7AF0FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#B8D9EB">            factors</span><span style="color:#E0F7FF">.</span><span style="color:#7AF0FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(i);</span></span>
+<span><span style="color:#E0F7FF">            n </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> n</span><span style="color:#7AF0FF;font-weight:bold">/</span><span style="color:#E0F7FF">i;</span></span>
+<span><span style="color:#E0F7FF">        }</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (n </span><span style="color:#7AF0FF;font-weight:bold">></span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">) </span><span style="color:#B8D9EB">factors</span><span style="color:#E0F7FF">.</span><span style="color:#7AF0FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(n);</span></span>
+<span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> factors;</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#7AF0FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">    int</span><span style="color:#E0F7FF"> n;</span></span>
+<span><span style="color:#E0F7FF">    cin </span><span style="color:#7AF0FF;font-weight:bold">>></span><span style="color:#E0F7FF"> n</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#7AF0FF;font-weight:bold">&#x3C;</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#7AF0FF;font-weight:bold">></span><span style="color:#E0F7FF"> res </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#7AF0FF;font-weight:bold"> primeFactors</span><span style="color:#E0F7FF">(n);</span></span>
+<span><span style="color:#E0F7FF">    </span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#5AD4FF;font-weight:bold">auto</span><span style="color:#E0F7FF"> element : res){</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#7AF0FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> element </span><span style="color:#7AF0FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> ' '</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#7AF0FF;font-weight:bold">    return</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz">
+        <ul>
+            <li class="JSquestionsarray">What is the factorisation of 5</li>
+            <li class="JSquestionsarray">Do we have to use a sieve for factorisation?</li>
+            <li class="JSquestionsarray">What will primeFactors(55) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(43) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(7) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(81) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(39) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(100) return?</li>
+            <li class="JSquestionsarray">What will primeFactors(35) return?</li>
+            <li class="JSquestionsarray">How do we add an element to C++ vectors?</li>
+            <li class="JSquestionsarray">Do C++ vectors need a fixed size?</li>
+            <li class="JSquestionsarray">Does a C++ vector need a single datatype?</li>
+            <li class="JSquestionsarray">Why are C++ vectors useful in these functions?</li>
+            <li class="JSquestionsarray">Why did we use i*i &lt;= n instead of root square?</li>
+            <li class="JSquestionsarray">Why did we not use sieve in this function?</li>
+            <li class="JSquestionsarray">If most of the usecases of the function are extremely high numbers, what should you do?</li>
+            <li class="JSquestionsarray">Back to the primeFactors() questions: primeFactors(105)</li>
+            <li class="JSquestionsarray">What is one possible use of prime factorisation?</li>
+            <li class="JSquestionsarray">What is not a possible use of prime factorisation?</li>
+        </ul>
+        <ul>
+            <li class="JSanswersarray">4</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">3</li>
+            <li class="JSanswersarray">1</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">4</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">4</li>
+            <li class="JSanswersarray">3</li>
+            <li class="JSanswersarray">1</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">1</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">1</li>
+            <li class="JSanswersarray">3</li>
+            <li class="JSanswersarray">2</li>
+            <li class="JSanswersarray">3</li>
+            <li class="JSanswersarray">1</li>
+            <li class="JSanswersarray">1</li>
+        </ul>
+        <ul>                
+            <li class="JSchoicesarray">1,0,4,5</li>
+            <li class="JSchoicesarray">Yes,No,hide,hide</li>
+            <li class="JSchoicesarray">55,5 50,5 11,1 55</li>
+            <li class="JSchoicesarray">43,4 3, 40 3,1 55</li>
+            <li class="JSchoicesarray">49,7,7 1,1 4 3</li>
+            <li class="JSchoicesarray">8 1,50 31,99,9 9</li>
+            <li class="JSchoicesarray">13 3,3 13,39,9 9</li>
+            <li class="JSchoicesarray">10 10,1 100,4 25,2 2 5 5</li>
+            <li class="JSchoicesarray">30 5,35,5 7,3 5</li>
+            <li class="JSchoicesarray">push_back(),.push(),.add(),add()</li>
+            <li class="JSchoicesarray">Yes,No,hide,hide</li>
+            <li class="JSchoicesarray">Yes,No,hide,hide</li>
+            <li class="JSchoicesarray">Because they are faster to complile,Because they have a flexible size,Because they are more organised,because normal arrays don't allow adding elements</li>
+            <li class="JSchoicesarray">Because they square root is slower,Because the square root will cause errors,Because multiplication is faster,Because the square root is automatically rounded down.</li>
+            <li class="JSchoicesarray">Because sieve is really slow,Because sieve cannot be used for this problem,Because on most numbers a sieve is an overkill,Because the sieve is always slow</li>
+            <li class="JSchoicesarray">Do nothing the code is good enough,Implement the sieve of Eratosthenes,Tell him you have a maximum limit for the numbers he enters,Do not run the function on big numbers.</li>
+            <li class="JSchoicesarray">10 10,5 100,3 5 7,2 2 5 5</li>
+            <li class="JSchoicesarray">Cryptocurrency mining,Monitor screen rate refresh,RGB colors,Printing</li>
+            <li class="JSchoicesarray">Web Development(HTML / CSS),Error Correction,RSA,Looking Cool with your brother</li>
+        </ul>
+
+        <div class="explanation-pin">
+            <div id="stamp"><p>Passed</p></div>
+            <h1>Quiz</h1>
+            <p id="question"></p>
+            <div class="gridQuiz">
+                <div class="row">
+                    <button id="buttonChoice1" onclick="choose(1)"><div class="keyGuide">1</div><div id="Choice1">Choice 1</div></button>
+                    <button id="buttonChoice2" onclick="choose(2)"><div class="keyGuide">2</div><div id="Choice2">Choice 2</div></button>
+                </div>
+                <div class="row">
+                    <button id="buttonChoice3" onclick="choose(3)"><div class="keyGuide">3</div><div id="Choice3">Choice 3</div></button>
+                    <button id="buttonChoice4" onclick="choose(4)"><div class="keyGuide">4</div><div id="Choice4">Choice 4</div></button>
+                </div>
+            </div>
+            <button id="next" onclick="nextQ()">
+                <div class="keyGuide">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <div>Continue</div>
+            </button>
+            <p id="Done"></p>
+            <p id="feedback"></p>
+            
+        </div>
+        </section>
+    </div>
+
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="MCQQuiz.js"></script>
+</body>

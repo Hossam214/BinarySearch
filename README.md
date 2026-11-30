@@ -22,3 +22,8 @@ You can enter your guess with your keyboard, or the onscreen keyboard.
 
 Green letters, mean that is there correct place. Yellow means it is in the word but not in that exact location.
 
+-------
+Week Update: 
+This week I added the new lesson Prime factorisation. It was really fun to make it at first but it soon became a bit too stressful for my taste, as time began going out of my hand, and I literally thought I was about to get kicked out of terra. Anyway, I truly thank god, that I managed to finish my hours like 15 minutes before the deadline but here I am, and it's a new week.
+
+Most of all though, I REALLY Hope you like that animation, because animating always is and will be my truer passion. If you find ANYTHING, and I mean ANYTHING, that you think will make this website become better, whether functionality, or for design purposes, PLEEEEASE do not hesitate to tell me.
