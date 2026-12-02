@@ -1,0 +1,76 @@
+<!-- https://www.instructables.com/Matrix-Style-Rain-in-HTML/
+ Huge thanks for the guy who made the tut. Followed it, with my own debugging (my own errors not his :) ) and here's the result. I learned a lot, and it's not an EXACT replica of his code, but i mean like there wasn't that much room for variation in first place.  -->
+
+<!DOCTYPE html>
+<head>
+    <title>404</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&display=swap" rel="stylesheet">    
+    
+    <style>
+        * { margin:0; padding:0; }
+        body { background-color: #0d0208; }
+        canvas {
+            display: block;
+            z-index: -1;
+        }
+        #overlay{
+            position: fixed;
+            z-index: 9999;
+            color:#ffffff;
+            font-family: "Cutive Mono", monospace;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 0 0 10px black;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="overlay">
+        <h1>Lost in the Matrix</h1>
+        <p>You better go home. You wouldn't wanna know how deep the matrix is.</p>
+    </div>
+    <canvas id="canvas"></canvas>
+
+
+    <script>
+        canvas = document.getElementById("canvas");
+        ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        lettersen = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+        // letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψω";
+        letters = lettersen.split("");
+
+        fontsize = 10;
+        columns = canvas.width / fontsize;
+
+        drops = [];
+        for (var i = 0; i < columns; i++){
+            drops[i] = 1;
+        }
+
+        function draw(){
+            ctx.fillStyle = "#0D02080F";
+            ctx.fillRect(0,0,canvas.width,canvas.height);
+            for (var i = 0; i < drops.length; i++){
+                var text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillStyle = "#00FF41";
+                ctx.fillText(text, i * fontsize, drops[i] * fontsize);
+                drops[i]++;
+                if (Math.random() > .95){
+                    drops[i] = 0;
+                }
+            }
+        }
+        setInterval(draw,50);
+    </script>
+</body>
