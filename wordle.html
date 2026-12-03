@@ -4,15 +4,157 @@
     <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Black+Ops+One&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+
+    <style>        
+        body{
+            text-align: center;
+        }
+        #wordle{
+            input {
+                border-radius: 3em;
+                corner-shape: squircle;
+                padding: 0;
+                width: 10%;
+                max-width: 3em;
+                aspect-ratio: 1/1;
+                font-family: "Poppins", sans-serif;
+                font-weight: 800;
+                font-size: 1.2em;
+                margin: 5px;
+                background-color: var(--other-bg-color);
+                border: 2px solid var(--other-bg-color);
+                text-transform: uppercase;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: var(--normal-font-color);
+                transition-duration: 1s;
+            }
+
+            input:focus{
+                outline: none;
+                caret-color: transparent;
+            }
+
+            margin-bottom: 50px;
+        }
+
+        #keyboard {
+            #firstRow,
+            #secondRow,
+            #thirdRow{
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+            }
+
+            button {
+                border-radius: 1em;
+                corner-shape: squircle;
+                padding: 0;
+                max-width: 2em;
+                height: 3em;
+                font-family: "Poppins", sans-serif;
+                font-weight: 800;
+                font-size: clamp(1rem, 1.2rem);
+                margin: 5px;
+                background-color: #a0a0a0;
+                border: 0;
+                text-transform: uppercase;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                color: var(--black);
+            }
+            #enter{
+                width: auto;
+                padding-right: 1em;
+                padding-left: 1em;
+            }
+            #del{
+                width: 50vw;
+            }
+            button:hover{
+                background-color: #8d8d8d;
+            }
+        }
+
+        @keyframes reveal {
+            from{ transform: rotateX(90deg);}
+            to{ transform: rotateX(0deg); }
+        }
+
+        @keyframes inPlace { to{ background-color: #45a70c; border-color: #45a70c; color:var(--white);} }
+
+        @keyframes notinPlace { to{ background-color: #f1c73c; border-color: #f1c73c; color:var(--black); } }
+
+        @keyframes notThere { to{ background-color: #535151; border-color: #535151; color:var(--white); } }
+
+        .revealINPLACE{
+            animation-name: reveal, inPlace;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+        }
+        .revealNOTINPLACE{
+            animation-name: reveal, notinPlace;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+        }
+        .revealNOTTHERE{
+            animation-name: reveal, notThere;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+        }
+
+        .modal {
+            padding: 50px;
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: #2d3748;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+        }
+        /* The Close Button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        #feedback{
+            transition-duration: 500ms;
+            font-weight: 300;
+            font-size: 1em;
+        }
+
+        #result{
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <div class="nighty"></div>
     <h1>UnWordle</h1>
     <div style="padding-right: 50px;padding-left: 50px;">
         <p>Feeling bored? Let's play a round of wordle!</p>
-        <p>Totally not the official Wordle game by The New York Times.</p></div>
+        <p>Totally not the official Wordle game by The New York Times.</p>
+    </div>
 
-    <hr style="width: 75%; background-color: var(--normal-font-color); border-width: 2px;">
+    <!-- <hr style="width: 75%; background-color: var(--normal-font-color); border-width: 2px;"> -->
     <p id="feedback"></p>
     <div id="wordle">
         <div id="attempt1"></div>
