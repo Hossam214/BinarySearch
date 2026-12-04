@@ -5,12 +5,10 @@
     <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Black+Ops+One&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
-    // Source - https://stackoverflow.com/a/63077572
-// Posted by Nnomuas
-// Retrieved 2026-12-05, License - CC BY-SA 4.0
-
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+    
+    <!-- LaTeX usage in HTML source - https://stackoverflow.com/a/63077572 -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
 
 </head>
 
@@ -36,7 +34,8 @@
             <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
             <div class="links">
                 <a href="#intro">Introduction</a>
-                <a href="#anim">Animation</a>
+                <a href="#math">Formulae</a>
+                <a href="#mathwithmultiple">Multiple arguements</a>
                 <a href="#code">Code</a>
                 <a href="#quiz">Quiz</a>
             </div>
@@ -52,7 +51,7 @@
                     <section>
                         <h2>GCD:</h2>
                         <p>It is an abbreviation for Greatest Common Divisor, as you know by now. This means, we take at least two numbers, then we find each of their divisors, and find the greatest common one. Like you see it's as simple as it sounds. The main complexity is in the method of calculation, and making it efficient especially for larger numbers too.</p>
-                        <p>For example gcd(30,35), we will take a look at the two numbers. 30 has 1,2,3,5,6,10,30 as divisors.</p>
+                        <p>For example \(gcd(30, 35)\), we will take a look at the two numbers. 30 has 1,2,3,5,6,10,30 as divisors.</p>
                         <p>On the other hand, 35 has 1, 5, 7, and 35 as divisors.</p>
                         <p>The common divisors are as we can see, 1, and 5, so the GCD of 30, and 35 is 5.</p>
                         <p>It's that simple actually.</p>
@@ -60,22 +59,39 @@
                     <section>
                         <h2>LCM:</h2>
                         <p>On the other hand the LCM is the lowest common multiple. We want to find the lowest number that is divisible by both.</p>
-                        <p>If we take LCM(3, 2) as an example, we will find the smallest number is 6, because, it's obvious. This may lead to you wrongfully reaching the assumption that, simply multiplying both numbers results in the LCM.</p>
+                        <p>If we take \(lcm(3, 2)\) as an example, we will find the smallest number is 6, because, it's obvious. This may lead to you wrongfully reaching the assumption that, simply multiplying both numbers results in the LCM.</p>
                         <p>Though this IS true in many cases it is not always the case.</p>
-                        <p>For example, in LCM(4, 6), multiplying both is not enough as it will result in 24. In reality, dividing it by 2 will give us the number 12, which is also a multiple of both, and is actually the LCM.</p>
-                    </section>
-                    <section>
-                        <h1>Mathematical Formula</h1>
-                        <p>First, we saw something interesting in the intro. In lcm(4,6) we found that multiplying the numbers together and dividing by 2 gave us the LCM.</p>
-                        <p>Let's try another example, to find the common thing. lcm(9,12) 9 * 12 = 108, 108 / 3 = 36. lcm(9, 12) also happens to be 36.</p>
-                        <p>So it obviously isn't divided by a certain number all the time. But there is something special with the numbers we chose. Even the ones without dividing. Can you see it?</p>
-                        <p>The number is always the GCD of the 2 numbers. For example, the gcd of 3, and 2 is 1 so we divided by 1 (took the product as it is) to get the LCM.</p>
-                        <p>For 4,6 the GCD is 2, which was also the divisor.</p>
-                        <p>Therefore, this is the LCM formula</p>
-                        <p>\[ LCM(x,y) = \frac{\lvert x \times y \rvert}{GCD(x,y)} \]</p>
+                        <p>For example, in \(lcm(4, 6)\), multiplying both is not enough as it will result in 24. In reality, dividing it by 2 will give us the number 12, which is also a multiple of both, and is actually the LCM.</p>
                     </section>
                 </div>
             </div>
+        </section>
+
+        <section id="math">
+            <h1>Mathematical Formulae</h1>
+            <p>First, we saw something interesting in the intro. In lcm(4,6) we found that multiplying the numbers together and dividing by 2 gave us the LCM.</p>
+            <p>Let's try another example, to find the common thing. \[lcm(9,12): 9 \times 12 = 108,\ 108 / 3 = 36\] \(lcm(9, 12)\) also happens to be 36.</p>
+            <p>So it obviously isn't divided by a certain number all the time. But there is something special with the numbers we chose. Even the ones without dividing. Can you see it?</p>
+            <p>The number is always the GCD of the 2 numbers. For example, the gcd of 3, and 2 is 1 so we divided by 1 (took the product as it is) to get the LCM.</p>
+            <p>For 4,6 the GCD is 2, which was also the divisor.</p>
+            <p>Therefore, this is the LCM formula</p>
+            <p>\[ LCM(x,y) = \frac{\lvert x \times y \rvert}{GCD(x,y)} \]</p>
+            <p>Next, we need to calculate the GCD.</p>
+            <p>The GCD unfortunately is not as straightforward as the LCM, since it doesn't have a mathematical equation, but has a longer method to find it.</p>
+            <p>We actually already used the first one already, which is finding all the divisors for both numbers</p>
+            <p>The next is using prime factorisation. We multiply all the common factors, and that is the GCD.</p>
+            <p>For example, if we take our earlier example, \(gcd(30, 35)\) 30 is factorised to \( 2 \times 3 \times 5 \), and \( 35 = 5 \times 7 \). The common number between both factorisations, is 5. Now since this example didn't involve the multiplication we mentioned, let's use a similar example that will involve that.</p>
+            <p>\[gcd(30, 36):\] \[ 30 = 2 \times 3 \times 5\] \[ 36 = 2 \times 2 \times 3 \times 3 \]</p>
+            <p>Here the common factor would be \( 2 \times 3 = 6\)</p>
+            <p>So basically what are we waiting for? Let's code!</p>
+        </section>
+        <section id="mathwithmultiple">
+            <h1>GCD & LCM with multiple arguements</h1>
+            <p>Before we start though, we need to understand how to treat when users want to get the LCM or GCD of multiple numbers together.</p>
+            <p>It's pretty straightforward actually.</p>
+            <p>For the LCM, we go \[LCM(x,y,z) = LCM(x, LCM(y, z))\]</p>
+            <p>As for GCD, the prime factorisation trick will work the same way, and won't be affected.</p>
+            <p>So now, it's time to code.</p>
         </section>
     </div>
 
