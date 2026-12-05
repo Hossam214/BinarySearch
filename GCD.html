@@ -36,7 +36,10 @@
                 <a href="#intro">Introduction</a>
                 <a href="#math">Formulae</a>
                 <a href="#mathwithmultiple">Multiple arguements</a>
-                <a href="#code">Code</a>
+                <a href="#LCMcode">LCM Code</a>
+                <a href="#Euclid">Euclidean Algorithm</a>
+                <a href="#GCDCode">GCD Code</a>
+                <a href="#finalCode">Final Code</a>
                 <a href="#quiz">Quiz</a>
             </div>
         </div>
@@ -93,9 +96,110 @@
             <p>As for GCD, the prime factorisation trick will work the same way, and won't be affected.</p>
             <p>So now, it's time to code.</p>
         </section>
+        <section id="LCMcode">
+            <h1>LCM Code Implementation</h1>
+            <p>The previous methods we used are easy to implement in real life, but in a computer program, there is a more efficient approach.</p>
+            <p>This approach is called the Euclidean Algorithm. We didn't mention it before, because it isn't actually as intuitive as the other methods, but algorithmically it is the best idea.</p>
+            <p>Before we write, we need to understand we will make a function using recursion. Recursion is basically when a function repeats itself, till it gets the result it needs. This repetition isn't a fixed number, but is based on a condition, that when true it ends.</p>
+            <p>First, we can write the LCM function, because it is easier.</p>
+            <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> lcm</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> y</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">*</span><span style="color:#E0F7FF"> y) </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(x, y);</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        </section>
+        <section id="Euclid">
+            <h1>Euclidean Algorithm</h1>
+            <p>Next, the GCD function itself. It's code will be short, but we need to understand how it works first.</p>
+            <p>The idea of the algorithm was originally the fact that if \(x > y\), then \[GCD(x,y) = GCD(x-y, y)\]. We can do this repeatedly to the bigger number till we find the GCD.</p>
+            <p>But there is a problem with doing that, because for numbers that are at a huge distance, it would take too much time. For example \(GCD(10000, 2)\), the GCD is obviously 2, but when subtracting, by twos, it will need 5000 iterations. Instead, the Euclidean algorithm proposes using Modulus instead. Why? Because modulus already does all the work for us, and gives us the remainder. So for example in \(GCD(10000, 2)\), the operation already gives us 0 as the answer, which tells us the GCD is 2. See? It cut away all the unnecessary iterations.</p>
+            <p>Let's prove it mathematically:</p>
+            \[x = qy + r \]
+            \[x - qy = r \]
+            <p>In the previous equation, \(q\) is the quotient and \(r\) the remainder.</p>
+            <p>We already established that \(GCD(x,y) = GCD(x - qy, y)\), therefore \[GCD(x,y) = GCD(y, r)\] \[GCD(x,y) = GCD( y, x \% y ) \]</p>
+            <p>By the way, we switched them, just to make the bigger number always the first one.</p>
+            <p>Now, even if you still don't fully understand, especially after reading the equations a few times, then worry not, for the code is simple anyway, and understanding the concept is additional.</p>
+        </section>
+        <section id="GCDCode">
+            <h1>GCD Code Implementation</h1>
+            <p>Now, writing the code should be straightforward.</p>
+            <p>We want a function that takes 2 numbers ( \(x, y\) ), and then returns \( gcd(y, x \% y) \). This will repeat until y becomes 0. In that case we return x as the GCD.</p>
+            <p>In code, that would be:</p>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> y</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (y </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        return</span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(y, x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> y);</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span></code></pre>
+</div> 
+            <p>First, we take the 2 arguements, and then we check if y is 0. If that is true, we will return x as the final answer. If not, then the function will continue, and that will lead to it repeating the the smaller numbers.</p>
+            <p>Just remember that return statements, stop the function there, just like a break, which is why it was fine to put the recursion line, outside the conditional, because if it was true, it would have already stopped the function before returning.</p>
+        </section>
+        <section id="finalCode">
+            <h1>Final Code</h1>
+            <p>Here is the complete code, with both functions, and their calls.</p>
+<div style="max-width:100%;overflow:auto">
+<p style="font-family:inherit;margin:0 0 0.25em"><strong>code.cpp</strong></p>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> y</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (y </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        return</span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(y, x </span><span style="color:#00D9FF;font-weight:bold">%</span><span style="color:#E0F7FF"> y);</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> lcm</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> x</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> y</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> (x </span><span style="color:#00D9FF;font-weight:bold">*</span><span style="color:#E0F7FF"> y) </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(x, y);</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> x, y;</span></span>
+<span><span style="color:#E0F7FF">    cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "GCD: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(x,y) </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "LCM: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#00D9FF;font-weight:bold"> lcm</span><span style="color:#E0F7FF">(x,y) </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        </section>
+        <section id="note">
+            <h1>Important Disclaimer:</h1>
+            <p>The code we made works fine and is efficient, but there is actually no need to use it in actual functions.</p>
+            <p>That is because, C++ already has built-in functions for both GCD and LCM.</p>
+            <p>It will come in handy though, if you are using an older version of C++ (14 or lower), that doesn't have the function yet, or for job interviews.</p>
+            <p>In C++ the library <code>&lt;numeric&gt;</code> contains the functions <code>std::gcd</code> and <code>std::lcm</code></p>
+            <p>Using the built-in functions is recommended overall, so here is the implementation using built-in functions instead</p>
+            <div style="max-width:100%;overflow:auto">
+<p style="font-family:inherit;margin:0 0 0.25em"><strong>code.cpp</strong></p>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;numeric></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> x, y;</span></span>
+<span><span style="color:#E0F7FF">    cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "GCD: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#00D9FF;font-weight:bold"> gcd</span><span style="color:#E0F7FF">(x,y) </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "LCM: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#00D9FF;font-weight:bold"> lcm</span><span style="color:#E0F7FF">(x,y) </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+            <p>That really is all we need. A pro tip for when you actually start getting into solving CP challenges, is to use the library <code>&lt;bits/stdc++.h&gt;</code> instead. It already has most other libraries, so it will give you a huge variety to work on, without having to put 10 lines of libraries at the top. By the way, it even has <code>&lt;iostream&gt;</code></p>
+        </section>
+        <section id="quiz">
+            <h1>Quiz</h1>
+            <p class="question"></p>
+            <p class="question"></p>
+            <p class="question"></p>
+            <p class="question"></p>
+
+            
+            <p class="questionText"></p>
+        </section>
     </div>
 
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="script.js"></script>
-    <script src="MCQQuiz.js"></script>
+    <script src="quiz.js"></script>
 </body>

@@ -163,7 +163,7 @@ button{
     z-index: 9999;
     position: fixed;
     left: 10px;
-    bottom: 10px;
+    bottom: 25px;
     padding: 0;
     border: 0;
     border-radius: 40px;
@@ -375,7 +375,8 @@ pre{
 /* MCQ Styling */
 .JSquestionsarray,
 .JSanswersarray,
-.JSchoicesarray {
+.JSchoicesarray,
+.question {
     display: none;
 }
 
