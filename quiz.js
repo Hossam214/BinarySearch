@@ -7,6 +7,7 @@ for (let i = 0; i < length; i++){
 }
 
 console.log(questions);
+submit = document.getElementById("FIBnext");    
 
 function processQuestion(){
     choiceMade = false;
@@ -17,12 +18,19 @@ function processQuestion(){
         let questionArray = questions[progress].split("~");
         if (questionArray[0] == "MCQ"){
             MCQ(questionArray.slice(1));
+            document.getElementsByClassName("gridQuiz")[0].style.display = "block";
+            submit.style.display = "none";
         } else if (questionArray[0] == "TF"){
+            submit.style.display = "none";
+            document.getElementsByClassName("gridQuiz")[0].style.display = "block";
             TF(questionArray.slice(1));
         } else if (questionArray[0] == "FIB"){
+            submit.style.display = "block";
+            document.getElementsByClassName("gridQuiz")[0].style.display = "none";
             FIB(questionArray.slice(1));
         }
     }
+    next.style.display = "none";
 }
 
 function MCQ(arr){
@@ -61,6 +69,7 @@ function choose(x){
     next.focus();
     choiceMade = true;
     console.log("Score: " + score);
+    next.style.display = "block";
 }
 
 progress = -1;
@@ -94,6 +103,16 @@ function TFchoose(x){
         document.getElementById("buttonChoice" + (x==1 ? 2 : 1)).classList.add('correct');
         document.getElementById("buttonChoice" + x).classList.add('incorrect');
     }
+    next.style.display = "block";
+}
+
+function FIB(arr){
+    document.getElementById("questionText").innerHTML = arr[0].replace("^", "<input type='text' id='fibInput'></input>");
+}
+
+FIBChoiceMade = false;
+function FIBChoose(){
+    console.log("FIBCHO")
 }
 
 document.body.addEventListener("keydown", function(event){

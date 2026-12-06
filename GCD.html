@@ -190,14 +190,15 @@
         <section id="quiz">
             <h1>Quiz</h1>
             <p class="question">MCQ~Q1~1~2~3~4~1</p>
-            <p class="question">MCQ~Q2~A~B~C~D~1</p>
-            <p class="question">MCQ~Q3~a~b~c~d~2</p>
-            <p class="question">MCQ~Q4~1~3~2~4~2</p>
-            <p class="question">TF~Q5~T</p>
-            <p class="question">TF~Q6~F</p>
+            <p class="question">FIB~Q2^here~f</p>
+            <p class="question">MCQ~Q3~A~B~C~D~1</p>
+            <p class="question">MCQ~Q4~a~b~c~d~2</p>
+            <p class="question">MCQ~Q5~1~3~2~4~2</p>
+            <p class="question">TF~Q6~T</p>
             <p class="question">TF~Q7~F</p>
+            <p class="question">TF~Q8~F</p>
 
-            <p id="questionText"></p>
+            <div id="question"><p id="questionText"></p></div>
             <div class="gridQuiz"></div>
             <p id="Done"></p>
             <p id="feedback"></p>
@@ -206,6 +207,12 @@
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </div>
                 <div>Continue</div>
+            </button>
+            <button id="FIBnext" onclick="FIBChoose()">
+                <div class="keyGuide">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <div>Enter</div>
             </button>
         </section>
     </div>
