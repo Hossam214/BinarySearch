@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<head>
+    <title>Bit Manipulation</title>
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <section id="start">
+        <div id="start-content">
+            <h1>Bit Manipulation</h1>
+            <div id="start-enter-button">
+                <a href="#primenumberexplanation">
+                    Click here to start learning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+        <div class="links">
+            <a href="#primenumberexplanation">Prime Numbers Introduction</a>
+            <a href="#Quiz">Quiz</a>
+        </div>
+    </div>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+        
+
+    <section class="explanation" id="bitmanipulationexplanation">
+        <div id="explanation-pin" class="explanation-pin">
+            <p>Today's lesson, will be one of the most interesting yet. We'll explore bits, and performing operations on them. But before we start, let's just accept the fact, that bit manipulation is not necessary the fastest method just because it looks better, or more technical.</p>
+            <p>First of all, we need to understand the idea of bits and bytes, before manipulating them.</p>
+            <hr style="border-style: dashed;">
+            <p>Anything on a computer must be made with electrical currents. From the text you read now, to the colors and pixels of the screen, it's all made out of an electrical current.</p>
+            <p>Now, this electrical current cannot actually transfer data of this amount simply by the connection. Instead they use a different distribution of electricity to convey the data, in a binary form (0 for no current, 1 for current).</p>
+            <p><i>Just to make sure you know, this is OVERSIMPLIFIED.</i></p>
+            <p>Now, for text, the ASCII code was developed, which only included English text characters, and symbols like the comma, apostrophe, etc.</p>
+            <p>Each character in ASCII, had a code, in binary, which was converted to text later.</p>
+            <p>For example, the letter A got the decimal number 65, and in binary 01000001.</p>
+            <p>Letter z  got 122 in decimal, and 01111010 in binary</p>
+            <p>Now, we notice that both letters consist of 8 numbers. If we look at the ASCII table, we will find every single character composed indeed of 8 numbers which we call bits. 8 bits is considered a byte.</p>
+            <p>Using this format, only allowed 256 characters, and soon, computers started spreading worldwide, and a problem started to surface. The computer didn't support any other characters, for foreign languages.</p>
+            <p>This new problem was solved by UTF. UTF is a relatively modern format that has pretty much all the possible characters including the English ones.</p>
+            <p>Now, we discussed this simply so we have a better understanding of bits and bytes. Let's start learning how to operate on them though.</p>
+        </div>
+    </section>
+    <section>
+        <h1>Binary Operators</h1>
+        <p>When doing binary operations, we have 6 main operators.</p>
+        <ul>
+            <li>Bitwise AND (&)</li>
+            <li>Bitwise OR (|)</li>
+            <li>Bitwise XOR (^)</li>
+            <li>Bitwise NOT (!)</li>
+            <li>Left Shift (<<)</li>
+            <li>Right Shift (>>)</li>
+        </ul>
+        <p>These operators operate - just like in maths - using two numbers (theoretically anything, but as we said before, anything is treated as binary numbers)</p>
+        <p>The AND operator works on comparing each bit with it's counterpart. If they are both 1 then the result will be 1, if not it will be 0</p>
+        <p>\begin{array}{cccc}
+  & 0 & 1 & 1 \\
+AND & 1 & 0 & 1 \\
+\hline
+  & 0 & 0 & 1 \\
+\end{array}</p>
+        <p>\begin{array}{cccc}
+  & 1 & 1 & 1 \\
+AND & 0 & 0 & 0 \\
+\hline
+  & 0 & 0 & 0 \\
+\end{array}</p>
+        <p>The OR operator works on the same principle, but it only needs one number to be 1.</p>
+        <p>
+        \begin{array}{cccc}
+   & 0 & 1 & 1 \\
+OR & 1 & 0 & 1 \\
+\hline
+  & 1 & 1 & 1 \\
+\end{array}
+        </p>
+        <p>
+        \begin{array}{cccc}
+   & 1 & 0 & 1 \\
+OR & 0 & 0 & 1 \\
+\hline
+  & 1 & 0 & 1 \\
+\end{array}
+        </p>
+        <p>As for the XOR it requires EXACTLY one number of the two to be 1. If both are 1 the result is 0.</p>
+        <p>
+        \begin{array}{cccc}
+    & 0 & 1 & 1 \\
+XOR & 1 & 0 & 1 \\
+\hline
+  & 1 & 1 & 0 \\
+\end{array}
+        </p>
+        <p>
+        \begin{array}{cccc}
+    & 1 & 0 & 1 \\
+XOR & 0 & 0 & 1 \\
+\hline
+  & 1 & 0 & 0 \\
+\end{array}
+        </p>
+        <p>Finally, the NOT operator simply switches every bit. So 1s become 0s and 0s become 1s. But NOT, only works on a singular number, and not pairs like the other</p>
+        <p>
+            \begin{array}{cccc}
+    NOT & 0 & 1 & 0 \\
+    \hline
+        & 1 & 0 & 1
+        \end{array}
+        </p>
+        <p>
+            \begin{array}{cccc}
+    NOT & 1 & 0 & 1 \\
+    \hline
+        & 0 & 1 & 0
+        \end{array}
+        </p>
+        <p>Now, you may have already known the previous operators from conditionals, while loops, for loops etc, but the last two are a totally different case.</p>
+        <p>The left shift basically moves all the bits to the left, and the right shift moves it to the right, while filling any empty spaces with 0s.</p>
+        <p>Mathematically speaking, that simply means that the right shift divides the number by \(2^x\) where \(x\) is the second number.</p>
+        <p>The left shift is simply the opposite, it multiplies by \(2^x\).</p>
+        <p>Let's see it in action</p>
+        <p>
+            \begin{array}{cccc}
+    & 0 & 1 & 1 \\
+     << & 1 \\
+    \hline
+        & 1 & 1 & 0
+        \end{array}
+        </p>
+        <p>
+            \begin{array}{cccc}
+    & 1 & 1 & 0 \\
+    >>  & 1 \\
+    \hline
+        & 0 & 1 & 1
+        \end{array}
+        </p>
+    </section>
+
+    <section>
+        <h1>Special Properties</h1>
+        <p>Now, most of the operators have some special properties. We will substitute the numbers with \(A\) and \(B\)</p>
+        <p>For example, \(A =  NOT\ \ (NOT\ \ (A\))), which basically means the NOT operation is reversible, and doing it twice, will just revert it to its original form.</p>
+        <p>The right and left shift are also the same. Performing a left shift after a right shift with the same number also reverts the number.</p>
+        <p>As for the \(XOR\) it is actually really special.</p>
+        <p>The first interesting property for it is that \(A \text{^} 0 = A\).</p>
+        <p>The next one is that \(A \text{^} A = 0\)</p>
+    </section>
+    <section>
+        <h1>Common Uses for Bit Manipulation</h1>
+        <p>The first obvious use would be to simply use left shift for multiplying numbers by 2, and right shift for dividing</p>
+        <p>In fact, this doesn't even require dividing by 2 only. Dividing or multiplying by any power of 2 (2, 4, 8, 16) etc, will be possible using shifts.</p>
+        <br>
+        <p>The next use is for finding odd numbers. Let's take at a look at a few numbers in binary, and we'll understand how.</p>
+        <ul>
+            <li>001010 is 10 in decimal (even)</li>
+            <li>001101 is 13 in decimal (odd)</li>
+            <li>001100 is 12 in decimal (even)</li>
+            <li>so on...</li>
+        </ul>
+        <p>What do you notice? The last number in each even number is 0, and in each odd number it's 1.</p>
+        <p>That is not a coincidence</p>
+        <p>In binary, the bits from right to left represent increasing powers of 2. For example, the rightmost bit represents 1, the next 2, the next 4, 8, 16, and so on...</p>
+        <p>As you may have noticed, every one of those bits is an even number, except for the rightmost one, which we call the Least Significant Bit (LSB).</p>
+        <p>This means that if we determine the value of the LSB, we can tell if the number is odd.</p>
+        <p>Now, there are several ways to check it, even within bitwise operations, but one of the cleanest ways, is to use the AND operator.</p>
+        <p>
+            \begin{array}{cccc}
+    &    1 & 1 & 0 \\
+    \& & 0 & 0 & 1 \\
+    \hline
+    & 0 & 0 & 0
+    \end{array}
+        </p>
+        <p>
+            \begin{array}{cccc}
+    &    1 & 1 & 1 \\
+    \& & 0 & 0 & 1 \\
+    \hline
+    & 0 & 0 & 1
+    \end{array}
+        </p>
+        <p>When the LSB is 0, the result of the AND operation is 0. That means that even numbers will result in 0 after the operation.</p>
+        <p>The opposite goes for the odd numbers, where the result is 1 instead.</p>
+        <p>Now why is this clean? Because in C++, 1 is considered true and 0 is considered false.</p>
+        <p>For example, if we write <code>if (num & 1)</code>, the condition will run when num is odd, and won't when it's even.</p>
+        <p>This method is way shorter than using the modulo operator, <code>if (num % 2 == 1)</code></p>
+        <p>Obviously, if you want it to run only for even numbers, you can just the use NOT operator on the whole condition.</p>
+        <p>Since the AND operator operates on the bits directly, it's also faster and more efficient than the oldschool modulo technique.</p>
+    </section>
+    <section>
+        <h1>Comments</h1>
+        <p>As a general rule of thumb, bitwise operations are usually faster, but more obscure, so you should just add comments to clear things up</p>
+        <p>Let's briefly discuss comments in C++, and when to use them, and why.</p>
+        <p>First of all </p>
+    </section>
+
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="MCQQuiz.js"></script>
+    <script src="script.js"></script>
+</body>
