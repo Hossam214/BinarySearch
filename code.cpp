@@ -3,8 +3,9 @@
 using namespace std;
 
 int main(){
-    int x, y;
-    cin >> x >> y;
-    cout << "GCD: " << gcd(x,y) << endl;
-    cout << "LCM: " << lcm(x,y) << endl;
+    int x = 5, y = 7;
+    x = x ^ y;
+    y = x ^ y;
+    x = x ^ y;
+    cout << "X: " << x << "Y: " << y;
 }

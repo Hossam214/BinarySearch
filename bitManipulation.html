@@ -196,12 +196,52 @@ XOR & 0 & 0 & 1 \\
         <p>This method is way shorter than using the modulo operator, <code>if (num % 2 == 1)</code></p>
         <p>Obviously, if you want it to run only for even numbers, you can just the use NOT operator on the whole condition.</p>
         <p>Since the AND operator operates on the bits directly, it's also faster and more efficient than the oldschool modulo technique.</p>
+        <p>An extremely useful usage of bitwise operations is swapping variables.</p>
+        <div style="max-width:100%;overflow:auto">
+<p style="font-family:inherit;margin:0 0 0.25em"><strong>code.cpp</strong></p>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;numeric></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 5</span><span style="color:#E0F7FF">, y </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 7</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    x </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">^</span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">    y </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">^</span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">    x </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">^</span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "X: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "Y: "</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#E0F7FF"> y;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>Now this code, by an outsider would look like insanity. Why should we assign x ^ y 3 times?!</p>
+        <p>Let's break it up a bit.</p>
+        <p>The first line sets x to x ^ y. Numerically that is 5 ^ 7  = 2, but that's not what we care about right now. For now, x = x ^ y</p>
+        <p>The next line sets y to x ^ y. Now in reality, x has already been changed to x ^ y. So now: \[x = x \text{^} y\] \[y = (x \text{^} y) \text{^} y = x \text{^} y \text{^} y\] and we already know that \(y \text{^} y = 0\), and \(y \text{^} 0 = y\)</p>
+        <p>With this knowledge we now know that \[x = x \text{^} y\] \[ y = x \text{^} y \text{^} y = x \text{^} (y \text{^} y) = x \text{^} 0 = x\]</p>
+        <p>Now in the last line sets x to x ^ y again. What does that do?</p>
+        <p>\[x = (x \text{^} y) \text{^} x = x \text{^} y \text{^} x = y\]</p>
+        <p>So now we have successfully switched the variables, without needing a temporary variable.</p>
+        <p>Now, even if you didn't a full grasp on the idea, it's fine. Just remember that you set the variables to x ^ y, 3 times, and you're done.</p>
     </section>
+
     <section>
         <h1>Comments</h1>
         <p>As a general rule of thumb, bitwise operations are usually faster, but more obscure, so you should just add comments to clear things up</p>
         <p>Let's briefly discuss comments in C++, and when to use them, and why.</p>
-        <p>First of all </p>
+        <p>First of all, the syntax. In C++ the syntax is simply <code>//</code></p>
+        <p>Now, these comments are written after the two slashes. The compiler simply knows to skip them. In C++, it will comment starting from the // till the end of the line</p>
+        <p>In other languages such as CSS, or HTML, the comments have a start and end. They can be a few lines, full blocks of code, or one character.</p>
+        <p>To add a comment, most coding environments, let you select the text you want to comment and pressing <code>Ctrl + /</code> comments it. Doing it again uncomments it.</p>
+        <p>At first, comments may appear useless. Why would you want to write text in your code that will use up space, instead of making your code more compact?</p>
+        <p>Well, for small projects, comments are indeed ridiculous, at least in my opinion.</p>
+        <p>In bigger projects though, it's a totally different story. Bigger projects, are more likely to be unreadable from the outside, so somebody who's still new in this language, may struggle in understanding how the code works, in order to fix it, or edit it. You may be saying, <i>"Yeah, but I'm not working in a company, so there's no way a newbie will read my code."</i> Well, you've just overestimated something important.</p>
+        <p>Your own memory</p>
+        <p>As time passes, even if you do still understand what each line in the code does, it may still be hard to comprehend it, because some projects can reach 300, 500 or even 1000+ lines, depending on its intended purpose.</p>
+        <p>Comments solve this completely, by adding tooltips that explain what every section does in the code. This can be just a title every 20-30 lines telling you the overall purpose of the section, or it can also be every 2-3 lines if it's in something really complicated, but be ready to be called out for using AI, if you do that, because unfortunately AI has prevented us even from adding documentation without being accused of AI. Also, it takes a lot of time, to do such detailed comments, but you certainly will get used to it, once you actually find out how much of a lifesaver they are.</p>
+        <p>For me personally, I find adding section titles as comments really helpful - though to be honest, I'm not really that consistent in it - because I can search for the section name and jump straight to it, instead of trying to remember something unique that was in that particular section.</p>
+    </section>
+
+    <section>
+        <h1>Useful Bitwise functions</h1>
+        <p>Now, since normal bitwise operations are fairly easy, </p>
     </section>
 
     
