@@ -119,99 +119,48 @@
             </div>
         </section>
 
-        <section id="quiz" class="quiz">
-        <ul>
-            <li class="JSquestionsarray">What is the factorisation of 5</li>
-            <li class="JSquestionsarray">Do we have to use a sieve for factorisation?</li>
-            <li class="JSquestionsarray">What will primeFactors(55) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(43) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(7) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(81) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(39) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(100) return?</li>
-            <li class="JSquestionsarray">What will primeFactors(35) return?</li>
-            <li class="JSquestionsarray">How do we add an element to C++ vectors?</li>
-            <li class="JSquestionsarray">Do C++ vectors need a fixed size?</li>
-            <li class="JSquestionsarray">Does a C++ vector need a single datatype?</li>
-            <li class="JSquestionsarray">Why are C++ vectors useful in these functions?</li>
-            <li class="JSquestionsarray">Why did we use i*i &lt;= n instead of root square?</li>
-            <li class="JSquestionsarray">Why did we not use sieve in this function?</li>
-            <li class="JSquestionsarray">If most of the usecases of the function are extremely high numbers, what should you do?</li>
-            <li class="JSquestionsarray">Back to the primeFactors() questions: primeFactors(105)</li>
-            <li class="JSquestionsarray">What is one possible use of prime factorisation?</li>
-            <li class="JSquestionsarray">What is not a possible use of prime factorisation?</li>
-        </ul>
-        <ul>
-            <li class="JSanswersarray">4</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">3</li>
-            <li class="JSanswersarray">1</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">4</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">4</li>
-            <li class="JSanswersarray">3</li>
-            <li class="JSanswersarray">1</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">1</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">1</li>
-            <li class="JSanswersarray">3</li>
-            <li class="JSanswersarray">2</li>
-            <li class="JSanswersarray">3</li>
-            <li class="JSanswersarray">1</li>
-            <li class="JSanswersarray">1</li>
-        </ul>
-        <ul>                
-            <li class="JSchoicesarray">1,0,4,5</li>
-            <li class="JSchoicesarray">Yes,No,hide,hide</li>
-            <li class="JSchoicesarray">55,5 50,5 11,1 55</li>
-            <li class="JSchoicesarray">43,4 3, 40 3,1 55</li>
-            <li class="JSchoicesarray">49,7,7 1,1 4 3</li>
-            <li class="JSchoicesarray">8 1,50 31,99,9 9</li>
-            <li class="JSchoicesarray">13 3,3 13,39,9 9</li>
-            <li class="JSchoicesarray">10 10,1 100,4 25,2 2 5 5</li>
-            <li class="JSchoicesarray">30 5,35,5 7,3 5</li>
-            <li class="JSchoicesarray">push_back(),.push(),.add(),add()</li>
-            <li class="JSchoicesarray">Yes,No,hide,hide</li>
-            <li class="JSchoicesarray">Yes,No,hide,hide</li>
-            <li class="JSchoicesarray">Because they are faster to complile,Because they have a flexible size,Because they are more organised,because normal arrays don't allow adding elements</li>
-            <li class="JSchoicesarray">Because they square root is slower,Because the square root will cause errors,Because multiplication is faster,Because the square root is automatically rounded down.</li>
-            <li class="JSchoicesarray">Because sieve is really slow,Because sieve cannot be used for this problem,Because on most numbers a sieve is an overkill,Because the sieve is always slow</li>
-            <li class="JSchoicesarray">Do nothing the code is good enough,Implement the sieve of Eratosthenes,Tell him you have a maximum limit for the numbers he enters,Do not run the function on big numbers.</li>
-            <li class="JSchoicesarray">10 10,5 100,3 5 7,2 2 5 5</li>
-            <li class="JSchoicesarray">Cryptocurrency mining,Monitor screen rate refresh,RGB colors,Printing</li>
-            <li class="JSchoicesarray">Web Development(HTML / CSS),Error Correction,RSA,Looking Cool with your brother</li>
-        </ul>
-
-        <div class="explanation-pin">
-            <div id="stamp"><p>Passed</p></div>
+        <section id="quiz">
             <h1>Quiz</h1>
-            <p id="question"></p>
-            <div class="gridQuiz">
-                <div class="row">
-                    <button id="buttonChoice1" onclick="choose(1)"><div class="keyGuide">1</div><div id="Choice1">Choice 1</div></button>
-                    <button id="buttonChoice2" onclick="choose(2)"><div class="keyGuide">2</div><div id="Choice2">Choice 2</div></button>
-                </div>
-                <div class="row">
-                    <button id="buttonChoice3" onclick="choose(3)"><div class="keyGuide">3</div><div id="Choice3">Choice 3</div></button>
-                    <button id="buttonChoice4" onclick="choose(4)"><div class="keyGuide">4</div><div id="Choice4">Choice 4</div></button>
-                </div>
-            </div>
-            <button id="next" onclick="nextQ()">
+            <p class="question">TF~Do we have to use a sieve for factorisation?~2</p>
+            <p class="question">MCQ~What will primeFactors(55) return?~55,5 50,5 11,1 55~3</p>
+            <p class="question">MCQ~What will primeFactors(43) return?~43,4 3, 40 3,1 55~1</p>
+            <p class="question">MCQ~What will primeFactors(7) return?~49,7,7 1,1 4 3~2</p>
+            <p class="question">MCQ~What will primeFactors(81) return?~8 1,50 31,99,9 9~4</p>
+            <p class="question">MCQ~What will primeFactors(39) return?~13 3,3 13,39,9 9~2</p>
+            <p class="question">MCQ~What will primeFactors(100) return?~10 10,1 100,4 25,2 2 5 5~4</p>
+            <p class="question">MCQ~What will primeFactors(35) return?~30 5,35,5 7,3 5~3</p>
+            <p class="question">MCQ~How do we add an element to C++ vectors?~push_back(),.push(),.add(),add()~1</p>
+            <p class="question">TF~Do C++ vectors need a fixed size?~2</p>
+            <p class="question">TF~Does a C++ vector need a single datatype?~1</p>
+            <p class="question">MCQ~Why are C++ vectors useful in these functions?~Because they are faster to complile,Because they have a flexible size,Because they are more organised,because normal arrays don't allow adding elements~2</p>
+            <p class="question">MCQ~Why did we use i*i &lt;= n instead of root square?~Because they square root is slower,Because the square root will cause errors,Because multiplication is faster,Because the square root is automatically rounded down.~1</p>
+            <p class="question">MCQ~Why did we not use sieve in this function?~Because sieve is really slow,Because sieve cannot be used for this problem,Because on most numbers a sieve is an overkill,Because the sieve is always slow~3</p>
+            <p class="question">MCQ~If most of the usecases of the function are extremely high numbers, what should you do?~Do nothing the code is good enough,Implement the sieve of Eratosthenes,Tell him you have a maximum limit for the numbers he enters,Do not run the function on big numbers.~2</p>
+            <p class="question">MCQ~Back to the primeFactors() questions: primeFactors(105)~10 10,5 100,3 5 7,2 2 5 5~3</p>
+            <p class="question">MCQ~What is not a possible use of prime factorisation?~Web Development(HTML / CSS),Error Correction,RSA,Looking Cool with your brother~1</p>
+            <p class="question">MCQ~What is a possible use of prime factorisation?~Cryptocurrency mining,Monitor screen rate refresh,RGB colors,Printing~1</p>
+
+            
+            <div id="question"><p id="questionText"></p></div>
+            <div class="gridQuiz"></div>
+            <button id="next" onclick="processQuestion()">
                 <div class="keyGuide">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </div>
                 <div>Continue</div>
             </button>
+            <button id="FIBnext" onclick="FIBChoose()">
+                <div class="keyGuide">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <div>Enter</div>
+            </button>
             <p id="Done"></p>
             <p id="feedback"></p>
-            
-        </div>
         </section>
     </div>
 
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="script.js"></script>
-    <script src="MCQQuiz.js"></script>
+    <script src="quiz.js"></script>
 </body>
