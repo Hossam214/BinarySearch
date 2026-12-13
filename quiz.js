@@ -68,7 +68,11 @@ function MCQ(arr){
     </div>
     `;
     for (let i = 1; i < 5; i++){
-        document.getElementById("Choice" + i).textContent = arr[i];
+        if (arr[i] != "hide"){
+            document.getElementById("Choice" + i).textContent = arr[i];
+        } else {
+            document.getElementById("buttonChoice" + i).style.display = "none";
+        }
         document.getElementById("buttonChoice" + i).classList.remove('incorrect');
         document.getElementById("buttonChoice" + i).classList.remove('correct');
     }
