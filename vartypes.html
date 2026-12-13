@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<head>
+    <title>Variables</title>
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <section id="start">
+        <div id="start-content">
+            <h1>Variables</h1>
+            <div id="start-enter-button">
+                <a href="#intro">
+                    Click here to start learning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+        <div class="links">
+            <a href="#intro">Variables Introduction</a>
+            <a href="#quiz">Quiz</a>
+        </div>
+    </div>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
+    <section id="intro">
+        <p>In this lesson, we shall discuss variables, their types in C++, and their storage sizes and much more in a hopefully intuitive way.</p>
+        <p>In coding, we often need to store data, whether it is user input, a number that we will reference, a list that we will use, the possibilities are endless.</p>
+        <p>That's why, we have algorithmic containers that we call variables.</p>
+        <p>Variables are basically like a storage unit that we store data in. Some languages like Python, have equal variables. That means, you can put anything in a variable, numbers, text, booleans, etc. Most low-level languages (which include the C family programming languages) require you to store ONLY one type of data in a variable. This may seem unreasonable from a coder's view, but performance-wise, it is faster.</p>
+        <p>Now, let's take a look at the types of variables in C++</p>
+    </section>
+
+    <section id="types">
+        <h1>Variable Types</h1>
+        <p>First of all, we have numbers. Numbers are split into multiple types.</p>
+        <p>We have:</p>
+        <ul>
+            <li>int
+                <ul>
+                    <li>unsigned</li>
+                    <li>short</li>
+                    <li>long</li>
+                    <li>long long</li>
+                </ul>
+            </li>
+            <li>float</li>
+            <li>double
+                <ul>
+                    <li>long</li>
+                </ul>
+            </li>
+        </ul>
+        <p>If we look at it like this it may seem a little intimidating. Let's break it down.</p>
+        <p>Firstly, int is just short for integer. In mathematics, integers are whole numbers, that can be positive or negative. That is the case in C++, so by default int is signed.</p>
+        <p>Signed simply means it can be positive or negative. Unsigned means it can only store positive numbers.</p>
+        <p>Then we have short, long, and long long int. All of them store integers, but the difference is more about the range it can store. We will explore that in the memory section of the lesson, and not here.</p>
+        <p>Next, we have floats, doubles, and long doubles. What you need to know, is that these are simply three different datatypes, that store numbers with decimal points.</p>
+        <p>If you try to store a float (ex: 5.6), in an integer, the result will vary depending on the language you use. In C++, anything after the decimal point is simply truncated.</p>
+        <p>That is why, we store any number with a decimal point in one of those variable types. So we can retain the decimal numbers.</p>
+        <p>Also, if you put a number without a decimal point in a float, it will be treated normally, but keep in mind, that some programming languages would instead add .0 at the end. One of such languages is Python</p>
+        <hr>
+        <p>Next, we have text variables.</p>
+        <ul>
+            <li>char</li>
+            <li>std::string</li>
+        </ul>
+        <p>This time it is much more straightforward. char is basically short for character. You can only store one character in it which is encased in single quotes like 'this'</p>
+        <p>There are important exceptions to that though. You can store a number in a char, and it will be interpreted to its ASCII value. For example, 97 would store a in the variable. This actually allows you to do things like perhaps looping through all the letters more easily, etc.</p>
+        <p>Also, escape sequences are considered characters. For example, '\t' is a horizontal tab, '\\' is simply a backslash, '\n' a new line, etc.</p>
+        <p>We also have std::string which stores normal text but uses "double quotations" instead.</p>
+        <p>The final types are basically miscalleanous</p>
+        <ul>
+            <li>bool</li>
+            <li>vector<datatype_here></li>
+            <li>array</li>
+            <li>struct</li>
+            <li>void</li>
+            <li>pointer</li>
+        </ul>
+        <p>Right now, you don't need to understand all of these. And by the way, these aren't even all the variable types.</p>
+        <p>bool is short for boolean, which only stores a true or false. Also true is equivalent to 1, and false 0</p>
+        
+    </section>
+
+    <!-- <section id="quiz">
+        <h1>Quiz</h1>
+        <p>This will only be a short quiz to test your understanding. Don't worry the questions will be quite easy, because the lesson doesn't have many advanced ideas.</p>
+        <p class="question">TF~Space complexity and time complexity are equally important~1</p>
+        <p class="question">TF~Space complexity measures the CPU usage~2</p>
+        <p class="question">TF~A function of time complexity O(n) is efficient~2</p>
+        <p class="question">TF~Constant time complexities are common in algorithms~2</p>
+        <p class="question">TF~A function of space complexity O(log n) is considered efficient~1</p>
+
+        <div id="question"><p id="questionText"></p></div>
+        <div class="gridQuiz"></div>
+        <button id="next" onclick="processQuestion()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Continue</div>
+        </button>
+        <button id="FIBnext" onclick="FIBChoose()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Enter</div>
+        </button>
+        <p id="Done"></p>
+        <p id="feedback"></p>
+    </section> -->
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="quiz.js"></script>
+    <script src="script.js"></script>
+</body>

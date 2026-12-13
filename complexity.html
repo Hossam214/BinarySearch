@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <head>
-    <title>Bit Manipulation</title>
+    <title>Complexity</title>
     <link rel="stylesheet" href="newStyle.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
     <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
@@ -25,6 +25,9 @@
         <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
         <div class="links">
             <a href="#complexityexplanation">Complexity Introduction</a>
+            <a href="#types">Types of Complexity</a>
+            <a href="#timeComplexity">Time Complexity</a>
+            <a href="#spaceComplexity">Space Complexity</a>
             <a href="#quiz">Quiz</a>
         </div>
     </div>
@@ -57,9 +60,9 @@
         <p>But what if we instead want to add all the numbers in the range between the 2 arguements (function inputs)? Well, that may require one operation if the a and b are 1,2, or a million, if they input 1,1000000, so in this case the complexity cannot be considered constant.</p>
         <p>Instead, the complexity is expressed as \( O(n) \), where n is the number of elements we will add. That means, it will be efficient for smaller numbers, but extremely slow for larger testcases. </p>
         <p>An even worse time complexity would be \( O(n^2) \), because in smaller numbers like 1 the complexity would be 1, but in higher numbers it would take exponentially longer.</p>
-        <!-- <iframe src="https://www.geogebra.org/calculator/ekxycmfu?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe> -->
+        <iframe src="https://www.geogebra.org/calculator/ekxycmfu?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe>
         <p>On the other hand, one of the more efficient time complexities is \( O log(n) \). It actually is slightly misleading, because in reality it is \( O ( log_2 (n) ) \). As you can see in the following graph, that the logarithmic function is quite stable. In fact it is actually close to a constant function, which is the most optimal.</p>
-        <!-- <iframe src="https://www.geogebra.org/calculator/hafpvabp?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe> -->
+        <iframe src="https://www.geogebra.org/calculator/hafpvabp?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe>
 
         <p>Now calculating the time complexity is essential expecially in competitions, because they put a limit on the time a program can run.</p>
         <p>In real life, it's just as important actually, it's just that there isn't usually a clean threshold in real life, that we should never cross, unlike in competitions where for example, if the limit is 2000 ms, and you reach 2001 compile time it will not accept your answer.</p>
@@ -81,6 +84,23 @@
         <p class="question">TF~A function of time complexity O(n) is efficient~2</p>
         <p class="question">TF~Constant time complexities are common in algorithms~2</p>
         <p class="question">TF~A function of space complexity O(log n) is considered efficient~1</p>
+
+        <div id="question"><p id="questionText"></p></div>
+        <div class="gridQuiz"></div>
+        <button id="next" onclick="processQuestion()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Continue</div>
+        </button>
+        <button id="FIBnext" onclick="FIBChoose()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Enter</div>
+        </button>
+        <p id="Done"></p>
+        <p id="feedback"></p>
     </section>
 
     
