@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<head>
+    <title>Bit Manipulation</title>
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <section id="start">
+        <div id="start-content">
+            <h1>Complexity</h1>
+            <div id="start-enter-button">
+                <a href="#complexityexplanation">
+                    Click here to start learning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+        <div class="links">
+            <a href="#complexityexplanation">Complexity Introduction</a>
+            <a href="#quiz">Quiz</a>
+        </div>
+    </div>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
+    <section class="explanation" id="complexityexplanation">
+        <div id="explanation-pin" class="explanation-pin">
+            <p>Welcome to this lesson on Complexity!</p>
+            <p>In this lesson, we will explore complexity, which is essential to comprehend, when writing CP functions.</p>
+        </div>
+    </section>
+
+    <section id="types">
+        <h1>Types of Complexity</h1>
+        <p>First of all, there are two main types of complexity, that you will use.</p>
+        <p>The first is time complexity, and the second space complexity</p>
+        <p>Time complexity is the measurement we use to describe the efficiency of a function, or algorithm.</p>
+        <p>One important misconception though, is that complexity measure the amount of time the code takes to run. That is certainly wrong, for many reasons.</p>
+        <p>First of all, the code can be based on user input, which can affect how much time the code will take. Also, the code will run based on the performance of the device you're using. Therefore, using actual time as a point of comparison is not ideal.</p>
+        <p>Insted, time complexity tells you how many operations the algorithm will need to execute.</p>
+        <p>Now, since it is mainly used on functions, that can rely on user input, the complexity is rarely ever constant. Instead they are usually expressed in terms of n. We'll explain it later.</p>
+        <p>As for space complexity, it is similar to time complexity, but is about the memory used by the algorithm.</p>
+        <p>Space complexity is more often constat, but not necessarily. For example, if it uses an array, it will have a fixed size, and won't manage to change its allocation in the memory. On the other hand, if it uses a vector, and adds numbers dynamically, the space complexity will have to be dynamic, and not a constant.</p>
+    </section>
+    
+    <section id="timeComplexity">
+        <p>As we already explained, time complexity measures the number of operations needed.</p>
+        <p>Suppose we have a function that adds two numbers together.</p>
+        <p>This function only needs one operation, which is the addition of the numbers. That makes the time complexity \( O(1) \). That just means it needs one operation.</p>
+        <p>But what if we instead want to add all the numbers in the range between the 2 arguements (function inputs)? Well, that may require one operation if the a and b are 1,2, or a million, if they input 1,1000000, so in this case the complexity cannot be considered constant.</p>
+        <p>Instead, the complexity is expressed as \( O(n) \), where n is the number of elements we will add. That means, it will be efficient for smaller numbers, but extremely slow for larger testcases. </p>
+        <p>An even worse time complexity would be \( O(n^2) \), because in smaller numbers like 1 the complexity would be 1, but in higher numbers it would take exponentially longer.</p>
+        <!-- <iframe src="https://www.geogebra.org/calculator/ekxycmfu?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe> -->
+        <p>On the other hand, one of the more efficient time complexities is \( O log(n) \). It actually is slightly misleading, because in reality it is \( O ( log_2 (n) ) \). As you can see in the following graph, that the logarithmic function is quite stable. In fact it is actually close to a constant function, which is the most optimal.</p>
+        <!-- <iframe src="https://www.geogebra.org/calculator/hafpvabp?embed" width="800" height="600" allowfullscreen style="border: 1px solid #e4e4e4;border-radius: 4px;" frameborder="0"></iframe> -->
+
+        <p>Now calculating the time complexity is essential expecially in competitions, because they put a limit on the time a program can run.</p>
+        <p>In real life, it's just as important actually, it's just that there isn't usually a clean threshold in real life, that we should never cross, unlike in competitions where for example, if the limit is 2000 ms, and you reach 2001 compile time it will not accept your answer.</p>
+        <p>But actually, you don't have to  worry yourself about it so much, when competing, because most of the time the threshold is just there to make sure you solve it creatively, and not to make only one singular obscure method, that you never heard of be the solution.</p>
+    </section>
+
+    <section id="spaceComplexity">
+        <h1>Space Complexity</h1>
+        <p>As we discussed before, space complexity is the same as time complexity conceptually, but it measures the memory usage instead.</p>
+        <p>Some calculation may require too much memory. This can lead to the machine crashing, or causing inexplicable errors, that resulted from say memory overflow, which can lead to some memory to be overwritten. An error like this will not be noticable, if you check the code logically only. The code can be totally fine logically, but it's simply extremely inefficient when running.</p>
+        <p>Code with huge space complexity, is actually often used in crashing machines, or testing their capabilities to the max. Obviously, when they are used to crash machines, it's either your personal machine or it will be considered outright sabotage, since it can easily result in big damages.</p>
+    </section>
+
+    <section id="quiz">
+        <h1>Quiz</h1>
+        <p>This will only be a short quiz to test your understanding.</p>
+        <p class="question"></p>
+    </section>
+
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="quiz.js"></script>
+    <script src="script.js"></script>
+</body>

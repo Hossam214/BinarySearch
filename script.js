@@ -219,3 +219,5 @@ upDIV.innerHTML = '<button onclick="up()" id="up"><i class="fa-solid fa-circle-c
 
 const progresser = document.querySelector(".progresser");
 progresser.innerHTML = '<div class="progressbar"><div class="progress"></div></div>';
+
+window.onbeforeunload = null;
