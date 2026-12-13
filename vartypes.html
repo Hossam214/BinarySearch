@@ -81,15 +81,23 @@
             <li>bool</li>
             <li>vector<datatype_here></li>
             <li>array</li>
-            <li>struct</li>
-            <li>void</li>
             <li>pointer</li>
+            <li>void</li>
         </ul>
         <p>Right now, you don't need to understand all of these. And by the way, these aren't even all the variable types.</p>
-        <p>bool is short for boolean, which only stores a true or false. Also true is equivalent to 1, and false 0</p>
-        
+        <p>bool is short for boolean, which only stores a true or false. Also true is equivalent to 1, and false 0. These are really useful especially in conditionals.</p>
+        <p>Next, we have arrays and vectors. Both are the same, but vectors have a dynamic size, whereas arrays are fixed, so you can't increase the number of elements once its set. Likewise, if you need to free up space, by decreasing it's size it won't work. That's where vectors come in handy.</p>
+        <p>If you already know the size though, then just stick with arrays. Only use vectors when you actually need them.</p>
+        <p>Next we have pointers, and void. Briefly explained, void means nothing, and that's why when we do functions that won't return something, we write it returns void, which is effectively nothing. Void functions are really useful especially in game development btw.</p>
+        <p>As for pointers, they are way more advanced, so we won't explain it here, and there will probably be a lesson dedicated for them, but you just have to know there is something of that name in C++.</p>
     </section>
 
+    <section id="memory">
+        <p>In C++, we usually have great control over memory. This mainly because C++ is a low-level language meaning it is better at communicating with the machine, but worse for humans.</p>
+        <p>For example, each datatype has its allocated memory size. If it tries to use more memory, the compiler will just give you logical errors. For example, it can just give you a seemingly random garble of numbers instead, and you won't notice if it is part of a big code that isn't easily debuggable, and you'll only find the aftermath - a weird unexpected answer, without compiler errors. Some compilers though, WILL give an error.</p>
+        <p>Before learning how much memory each datatype needs, we need to know how its unit works.</p>
+        <p>We use bytes to calculate the size. Bytes are composed of eight bits, where a bit is either a 1 or a 0. A bit, basically means the current is either ON (1) or OFF (0). You do not really need full understanding of the electrical side of things, at least not now anyway.</p>
+    </section>
     <!-- <section id="quiz">
         <h1>Quiz</h1>
         <p>This will only be a short quiz to test your understanding. Don't worry the questions will be quite easy, because the lesson doesn't have many advanced ideas.</p>
