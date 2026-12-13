@@ -24,8 +24,12 @@
     <div class="sidenav" id="menucontainer">
         <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
         <div class="links">
-            <a href="#primenumberexplanation">Prime Numbers Introduction</a>
-            <a href="#Quiz">Quiz</a>
+            <a href="#bitmanipulationexplanation">Prime Numbers Introduction</a>
+            <a href="#operators">Binary Operators</a>
+            <a href="#uses">Bit Manipulation Uses</a>
+            <a href="#comments">Comments in code</a>
+            <a href="#bitWiseFunct">Useful Bitwise Functions</a>
+            <a href="#quiz">Quiz</a>
         </div>
     </div>
     <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
@@ -49,7 +53,8 @@
             <p>Now, we discussed this simply so we have a better understanding of bits and bytes. Let's start learning how to operate on them though.</p>
         </div>
     </section>
-    <section>
+
+    <section id="operators">
         <h1>Binary Operators</h1>
         <p>When doing binary operations, we have 6 main operators.</p>
         <ul>
@@ -146,7 +151,7 @@ XOR & 0 & 0 & 1 \\
         </p>
     </section>
 
-    <section>
+    <section id="specProp">
         <h1>Special Properties</h1>
         <p>Now, most of the operators have some special properties. We will substitute the numbers with \(A\) and \(B\)</p>
         <p>For example, \(A =  NOT\ \ (NOT\ \ (A\))), which basically means the NOT operation is reversible, and doing it twice, will just revert it to its original form.</p>
@@ -155,7 +160,8 @@ XOR & 0 & 0 & 1 \\
         <p>The first interesting property for it is that \(A \text{^} 0 = A\).</p>
         <p>The next one is that \(A \text{^} A = 0\)</p>
     </section>
-    <section>
+
+    <section id="uses">
         <h1>Common Uses for Bit Manipulation</h1>
         <p>The first obvious use would be to simply use left shift for multiplying numbers by 2, and right shift for dividing</p>
         <p>In fact, this doesn't even require dividing by 2 only. Dividing or multiplying by any power of 2 (2, 4, 8, 16) etc, will be possible using shifts.</p>
@@ -220,9 +226,10 @@ XOR & 0 & 0 & 1 \\
         <p>\[x = (x \text{^} y) \text{^} x = x \text{^} y \text{^} x = y\]</p>
         <p>So now we have successfully switched the variables, without needing a temporary variable.</p>
         <p>Now, even if you didn't a full grasp on the idea, it's fine. Just remember that you set the variables to x ^ y, 3 times, and you're done.</p>
+        <p>Also, knowing this method doesn't mean you have to use it. In fact there is already a builtin function called <code>swap()</code> which does it for you. In fact, using built-in functions is almost always more efficient.</p>
     </section>
 
-    <section>
+    <section id="comments">
         <h1>Comments</h1>
         <p>As a general rule of thumb, bitwise operations are usually faster, but more obscure, so you should just add comments to clear things up</p>
         <p>Let's briefly discuss comments in C++, and when to use them, and why.</p>
@@ -239,13 +246,56 @@ XOR & 0 & 0 & 1 \\
         <p>For me personally, I find adding section titles as comments really helpful - though to be honest, I'm not really that consistent in it - because I can search for the section name and jump straight to it, instead of trying to remember something unique that was in that particular section.</p>
     </section>
 
-    <section>
+    <section id="bitWiseFunct">
         <h1>Useful Bitwise functions</h1>
-        <p>Now, since normal bitwise operations are fairly easy, </p>
+        <p>Now, since normal bitwise operations are fairly easy, most competitive problems, ask you more complex questions.</p>
+        <p>That's where C++'s <code>&lt;bit&gt;</code> functions come in handy.</p>
+        <p>One of these functions is <code>bitcount()</code>. The function tells you how many set bits there are (bits set to 1)</p>
+        <p>So for example, 8 is 00001000 so bitcount(8) results in 1.</p>
+        <p>There's also the <code>bitHammingDistance()</code>. This function returns the Hamming distance between two numbers. The smaller the distance, the more similar the two numbers are.</p>
+        <p>We also have the <code>bitTest()</code> function. We enter the number as the first arguement, and the second the index of the bit we want to test. If it is set it will return 1 otherwise 0. Also, the index is counted right to left, so from the Lowest Significant Bit, to the highest.</p>
+        <p>Finally, we have <code>bitRotateLeft()</code> and <code>bitRotateRight()</code>. These both work like their shift counterparts, but the bits that fall off, wrap around on the other side. In the shift they were disposed of and the empty spaces were turned into 0s. </p>
+    </section>
+
+    <section id="quiz">
+        <h1>Quiz</h1>
+        <p class="question">FIB~Convert 15 to binary (8 bits) ^~00001111</p>
+        <p class="question">MCQ~What is the result of bitCount(16)~1~16~5~2~1</p>
+        <p class="question">TF~You swap two variables using bitwise operations but it requires a temp variable~2</p>
+        <p class="question">TF~0010 ^ 1010 = 1010~2</p>
+        <p class="question">MCQ~01011 ? 11010 = 01010~^~!~|~&~4</p>
+        <p class="question">MCQ~01001 ? 01001 = 00000~^~!~|~&~1</p>
+        <p class="question">MCQ~01101 ? 11001 = 11101~^~!~|~&~3</p>
+        <p class="question">TF~The empty spaces after shifting are filled with 0s~1</p>
+        <p class="question">FIB~^ is the library that holds the bit functions (just the name no symbols)~bit</p>
+        <p class="question">MCQ~What is the result of rotateLeft(12, 2)~01100~10000~10001~00011~3</p>
+        <p class="question">MCQ~What is the result of shiftLeft(12, 2)~01100~10000~10001~00011~2</p>
+        <p class="question">TF~The NOT function is reversible~1</p>
+        <p class="question">MCQ~How many set bits are in 00100101?~5~3~4~8~2</p>
+        <p class="question">MCQ~Which function counts the number of set bits in a number?~bitCount()~setBits()~bitsCount()~setBitsCount()~1</p>
+        <p class="question">MCQ~What will bitTest(8, 3) return? 8 = 0100~1~0~True~False~1</p>
+        <p class=""></p>
+
+        <div id="question"><p id="questionText"></p></div>
+        <div class="gridQuiz"></div>
+        <button id="next" onclick="processQuestion()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Continue</div>
+        </button>
+        <button id="FIBnext" onclick="FIBChoose()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Enter</div>
+        </button>
+        <p id="Done"></p>
+        <p id="feedback"></p>
     </section>
 
     
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
-    <script src="MCQQuiz.js"></script>
+    <script src="quiz.js"></script>
     <script src="script.js"></script>
 </body>

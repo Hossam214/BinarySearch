@@ -100,8 +100,8 @@ function TF(arr){
     document.getElementById("questionText").innerHTML = "Q" + (progress + 1) + ": " + arr[0];    questionDiv = document.getElementsByClassName("gridQuiz")[0];
     questionDiv.innerHTML = `
     <div class="row">
-        <button id="buttonChoice1" onclick="TFchoose('T')"><div class="keyGuide">1</div><div id="Choice1">True</div></button>
-        <button id="buttonChoice2" onclick="TFchoose('F')"><div class="keyGuide">2</div><div id="Choice2">False</div></button>
+        <button id="buttonChoice1" onclick="choose(1)"><div class="keyGuide">1</div><div id="Choice1">True</div></button>
+        <button id="buttonChoice2" onclick="choose(2)"><div class="keyGuide">2</div><div id="Choice2">False</div></button>
     </div>
     `;
     
@@ -109,21 +109,6 @@ function TF(arr){
         document.getElementById("buttonChoice" + i).classList.remove('incorrect');
         document.getElementById("buttonChoice" + i).classList.remove('correct');
     }
-}
-
-TFChoiceMade = false;
-function TFchoose(x){
-    stylingchoice = x;
-    x = x == "T" ? 1 : 2;
-    console.log(x);
-    if (stylingchoice == questions[progress].slice(-1)){
-        if (!TFChoiceMade) {score++;}
-        document.getElementById("buttonChoice" + x).classList.add('correct');
-    } else{
-        document.getElementById("buttonChoice" + (x==1 ? 2 : 1)).classList.add('correct');
-        document.getElementById("buttonChoice" + x).classList.add('incorrect');
-    }
-    next.style.display = "block";
 }
 
 function FIB(arr){
