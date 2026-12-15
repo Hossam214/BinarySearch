@@ -10,7 +10,9 @@ First, we have the [main page](https://binarysearch-three.vercel.app/)
 ![alt text](./READMEImages/image-2.png)
 This is where you can access any other webpage (theoretically).
 
-You have all your lessons, the latest of which is [the GCD page](https://binarysearch-three.vercel.app/GCD.html)
+You have all your lessons, but the variables lesson is still under development.
+
+There's a cool 404 page which I hope you like if you write any invalid link.
 
 Finally, we have a [wordle game](https://binarysearch-three.vercel.app/wordle.html), but that's not actually linked in the main page, so either open the normal page, and write manually /wordle.html, or open it from this link. I WILL add a link though, but it just isn't there yet.
 
