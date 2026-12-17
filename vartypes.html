@@ -97,10 +97,133 @@
         <p>For example, each datatype has its allocated memory size. If it tries to use more memory, the compiler will just give you logical errors. For example, it can just give you a seemingly random garble of numbers instead, and you won't notice if it is part of a big code that isn't easily debuggable, and you'll only find the aftermath - a weird unexpected answer, without compiler errors. Some compilers though, WILL give an error.</p>
         <p>Before learning how much memory each datatype needs, we need to know how its unit works.</p>
         <p>We use bytes to calculate the size. Bytes are composed of eight bits, where a bit is either a 1 or a 0. A bit, basically means the current is either ON (1) or OFF (0). You do not really need full understanding of the electrical side of things, at least not now anyway.</p>
+        <p>Simply declaring a variable in C++ requires you to specify the datatype. Specifying the datatype leads to an allocation of a specific part of the memory for that particular variable. Usually, that size is fixed per datatype, and you cannot change it. This will lead to limits in what it can store, or in other cases - if you only need smaller variables and use bigger ones - will lead to overusing the memory. For example overusing long int in programs that will most certainly never reach anything remotely close from the limit of int, is just a waste of memory. On the scale of the programs we learn here, it will probably be neglible, but since C++ can be implemented in way bigger projects, it's always a good practice to be aware of when to use each datatype especially with numbers.</p>
+        <p>Here's a quick table that will show you the limits of each type of datatype, and there size in the memory</p>
+        
+        <table>
+            <tr>
+                <td></td>
+                <td>Size in bytes</td>
+                <td>Limit to numbers</td>
+                <td>Description</td>
+            </tr>
+            <tr>
+                <td>int</td>
+                <td>4 bytes</td>
+                <td>-2147483648 to 2147483647</td>
+                <td>Any whole number (integer) in range</td>
+            </tr>
+            <tr>
+                <td>unsigned int</td>
+                <td>4 bytes</td>
+                <td>0 to 4,294,967,295</td>
+                <td>Any integer in range</td>
+            </tr>
+            <tr>
+                <td>short int</td>
+                <td>2 bytes</td>
+                <td>-32,768 to 32,767</td>
+                <td>Any integer in range</td>
+            </tr>
+            <tr>
+                <td>unsigned short int</td>
+                <td>2 bytes</td>
+                <td>0 to 65,535</td>
+                <td>Any integer in range</td>
+            </tr>
+            <tr>
+                <td>long int</td>
+                <td>4 to 8 bytes depending on the compiler</td>
+                <td>The range depends on the compiler, or device, and isn't fixed, but is bigger than int</td>
+                <td>Any integer, that will not fit in the int range</td>
+            </tr>
+            <tr>
+                <td>unsigned long int</td>
+                <td>Same size as long int for the compiler</td>
+                <td>Same number of integers but only positive numbers.</td>
+                <td>Any integer, that will not fit in the int range</td>
+            </tr>
+            <tr>
+                <td>long long int</td>
+                <td>8 to 16 bytes also compiler dependent</td>
+                <td>Usually the range is around -(2^63) to (2^63)-1</td>
+                <td>Basically any integer ever, because normally you will never cross such an extreme range.</td>
+            </tr>
+            <tr>
+                <td>unsigned long long int</td>
+                <td>8 to 16 bytes, same as long long int</td>
+                <td>Usually from 0 to 2^64</td>
+                <td>Even more positive integers</td>
+            </tr>
+            <tr>
+                <td>float</td>
+                <td>4 bytes</td>
+                <td>In positive floats from 1.17^-38 to 3.40^38 and the opposite for negative floats</td>
+                <td>This simply means any decimal number, in this range, and also accepts 0. Floats are always signed, and never unsigned.</td>
+            </tr>
+            <tr>
+                <td>double</td>
+                <td>8 bytes</td>
+                <td>2.22^-308 to 1.80^+308 and the opposite for negative doubles</td>
+                <td>Any decimal in this range is accepted. So basically any number you would ever need.</td>
+            </tr>
+            <tr>
+                <td>long double</td>
+                <td>8 to 16 bytes</td>
+                <td>Basically compiler dependent but bigger than double</td>
+                <td>Any decimal, assuming it might be somehow bigger than the double range.</td>
+            </tr>
+        </table>
+        <p>Next, let's take a quick look at the other types of data.</p>
+        <table>
+            <tr>
+                <td></td>
+                <td>Size in bytes</td>
+                <td>Description</td>
+            </tr>
+            <tr>
+                <td>char</td>
+                <td>1 byte</td>
+                <td>Any character as we discussed previously</td>
+            </tr>
+            <tr>
+                <td>bool</td>
+                <td>1 byte</td>
+                <td>Either true or false. true is also equivalent to 1 and false to 0.</td>
+            </tr>
+            <tr>
+                <td>array</td>
+                <td>datatype size * array length</td>
+                <td>Requires a fixed size and datatype, so the size will not change, but depends on the code insted.</td>
+            </tr>
+        </table>
     </section>
+
+    <section id="declarations">
+        <h1>Declaring Variables</h1>
+        <p>Each programming language has its own style for declaring variables</p>
+        <p>In python <code>x = 5</code> is the whole declaration. Just the name and value.</p>
+        <p>As we said earlier though, in C++, declaring variables requires a certain datatype.</p>
+        <p>So, to declare an integer variable, <code>int x = 5;</code>, or if for instance a long double will be declared we use <code>long double x = 5.68</code>, or any other value obviously.</p>
+        <p>A useful thing to know in C++ variable declarations, is that you can declare multiple variables in one line</p>
+        <p>For example, if you have 3 variables that are all integers, x, y, and z, you can simply declare it like this <code>int x = 6, y = 4, z = 3;</code></p>
+        <p>Another useful property, is that you can declare variables, without assigning a value. This can be used as a placeholder, that will be used later, usually decided by user input, or a function arguement, etc.</p>
+        <p>To do that, simply writing <code>int x;</code> etc.</p>
+        <p>Same goes for multiple variable declarations. <code>int x, y, z;</code></p>
+        <p>As for array declaration, we have two methods.</p>
+        <p>The first method does not require a value, but just a fixed size, like <code>int x[5];</code> This will make an array of 5 integers. They do not have to be all used, but this array will never contain non integers, or more than 5.</p>
+        <p>On the other hand, the other method includes values, and an optional size.</p>
+        <p>For instance, <code>int x[5] = {1,2,3}</code>. We saw here multiple things. First of all, it used a fixed size <code>[5]</code>, which isn't neccessary, only for the example.</p>
+        <p>Also, the size differs from the number of values in the list. In cases like this, the array can accept 5 values as we asked, but only three were chosen. The other two values, are left empty, though they can be filled with any integer.</p>
+        <p>Also, as we previously said the array has a fixed allocation in the memory, so you have to declare the size correctly from the beginning. When in doubt, either use a vector instead, or make a bigger array, enough to fit your needs.</p>
+        <p>Finally, let's discuss vectors.</p>
+        <p>Vectors work in the same idea as arrays, but have a dynamic size. By that, it means we do not have to put a maximum size, and fear it being too big or too small. It resizes the allocation for the vector depending on the amount of values you add.</p>
+        <p>Here's the syntax: <code>vector&lt;int> x;</code>. Obviously, both arrays, and vectors allow initialising them with ANY datatype, including other arrays or vectors, we just use int for simplification, at least for now.</p>
+        <p>Also, if you want it initialised, it works EXACTLY like arrays <code>{1,2,3,4,5}</code></p>
+    </section>
+
     <!-- <section id="quiz">
         <h1>Quiz</h1>
-        <p>This will only be a short quiz to test your understanding. Don't worry the questions will be quite easy, because the lesson doesn't have many advanced ideas.</p>
         <p class="question">TF~Space complexity and time complexity are equally important~1</p>
         <p class="question">TF~Space complexity measures the CPU usage~2</p>
         <p class="question">TF~A function of time complexity O(n) is efficient~2</p>
