@@ -121,13 +121,7 @@ function FIB(arr){
 
 FIBChoiceMade = false;
 function FIBChoose(){
-    let str = document.getElementById("fibInput").value;
-    // Source - https://stackoverflow.com/a/6623252
-    // Posted by Pantelis, modified by community. See post 'Timeline' for change history
-    // Retrieved 2026-12-18, License - CC BY-SA 4.0
-    str.replace(/\s/g, "");
-
-    if (str.toLowerCase() == questions[progress].slice(questions[progress].lastIndexOf("~") + 1).toLowerCase().replace(/\s/g, "") ){
+    if (document.getElementById("fibInput").value.toLowerCase().replace(/\s/g, "") == questions[progress].slice(questions[progress].lastIndexOf("~") + 1).toLowerCase().replace(/\s/g, "") ){
         if (!FIBChoiceMade) {score++;}
         document.getElementById("fibInput").classList.add('correct');
     } else{

@@ -215,7 +215,12 @@
         <p>On the other hand, the other method includes values, and an optional size.</p>
         <p>For instance, <code>int x[5] = {1,2,3}</code>. We saw here multiple things. First of all, it used a fixed size <code>[5]</code>, which isn't neccessary, only for the example.</p>
         <p>Also, the size differs from the number of values in the list. In cases like this, the array can accept 5 values as we asked, but only three were chosen. The other two values, are left empty, though they can be filled with any integer.</p>
-        <p>Also, as we previously said the array has a fixed allocation in the memory, so you have to declare the size correctly from the beginning. When in doubt, either use a vector instead, or make a bigger array, enough to fit your needs.</p>
+        <p>Additionally, we previously said the array has a fixed allocation in the memory, so you have to declare the size correctly from the beginning. When in doubt, either use a vector instead, or make a bigger array, enough to fit your needs.</p>
+        <p>Another really cool thing in C++, is that for longer datatypes, you can make custom abbreviations.</p>
+        <p>It's called type alias.</p>
+        <p>So, for example, if you intend to use long long int for all your variables, because you will probably encounter some huge numbers, you can simply write <code>using ll = long long int</code>. Now, whenever you want to declare a long long int, you write instead ll. See? Way easier, and better!</p>
+        <p>By the way, you don't actually have to use long long int anyway. long long means the same and same is for long, short, etc.</p>
+        <p>It also works for more complex things, say <code>using vector&lt;vector&lt;pair&lt;int, string>>> = customvec</code>. In this case for instance, writing this in code multiple times, will look REALLY messy, and you will successfully bamboozle any fellow programmer trying to read your code. So, it's not just for typing speed, but also to prevent typos, and improve readability.</p>
         <p>Finally, let's discuss vectors.</p>
         <p>Vectors work in the same idea as arrays, but have a dynamic size. By that, it means we do not have to put a maximum size, and fear it being too big or too small. It resizes the allocation for the vector depending on the amount of values you add.</p>
         <p>Here's the syntax: <code>vector&lt;int> x;</code>. Obviously, both arrays, and vectors allow initialising them with ANY datatype, including other arrays or vectors, we just use int for simplification, at least for now.</p>
@@ -225,11 +230,27 @@
     <section id="quiz">
         <h1>Quiz</h1>
         <p class="question">FIB~Declare a variable named x as a float of value 67.8:<br>^~float x = 67.8;</p>
+        <p class="question">FIB~Declare an array called x that will hold 5 int values, and leave it empty.<br>^~int x[5];</p>
         <p class="question">TF~Vectors require a fixed size~2</p>
         <p class="question">TF~Arrays can hold different types of variables~2</p>
         <p class="question">MCQ~Range of short int in C++~0 to 65,535~-32,768 to 32,767~0 to 4,294,967,295~-2147483648 to 2147483647~2</p>
         <p class="question">TF~This is a valid declaration in C++? <code>x = 5;</code>~2</p>
         <p class="question">MCQ~Which of these programming languages does not require an explicit datatype, when declaring a variable?~C++~Java~C#~Python~4</p>
+        <p class="question">TF~<code>int x = 3147483647</code> will function normally~2</p>
+        <p class="question">TF~You can declare nested vectors (vectors with a vector as a datatype)~1</p>
+        <p class="question">MCQ~You are about to make a calculator that will divide numbers, which datatype should the result be?~int~long int~float~short~3</p>
+        <p class="question">MCQ~Now, that calculator is still in the console, since it has no UI. To deal with that, you will let the user enter a symbol of the operation they intend to use. What is the most appropriate datatype?~std::string~char~character~text~2</p>
+        <p class="question">MCQ~Finally, what datatype should you use to make the code work in the smallest memory possible, since you will use it on a tiny machine, instead of your personal computer.~short int~long int~unsigned int~long long int~1</p>
+        <p class="question">MCQ~What is the name of making an abbreviation for common datatypes?~typecasting~type alias~abbr~shortvar~2</p>
+        <p class="question">MCQ~What is the size of a short int?~1 byte~2 bytes~4 bytes~8 bytes~2</p>
+        <p class="question">TF~int is signed by default.~1</p>
+        <p class="question">TF~unsigned int is bigger than int~2</p>
+        <p class="question">TF~unsigned int can hold negative numbers~2</p>
+        <p class="question">TF~long long int can reach 32 bytes in some compilers~2</p>
+        <p class="question">TF~A bool is either true or false~1</p>
+        <p class="question">TF~Characters must be encased in "double quotes".~2</p>
+        <p class="question">TF~The 'single' and "double" quotes are used interchangeably in C++~2</p>
+        
 
         <div id="question"><p id="questionText"></p></div>
         <div class="gridQuiz"></div>
