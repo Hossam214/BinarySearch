@@ -72,7 +72,7 @@
 <span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;string></span></span>
 <span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
 <span></span>
-<span><span style="color:#4D9FFF;font-weight:bold">void</span><span style="color:#00D9FF;font-weight:bold"> generate</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#7AB8FF;font-weight:bold"> string</span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> text</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">size_t</span><span style="color:#8DC9E6;font-style:italic"> index</span><span style="color:#E0F7FF">, </span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#8DC9E6;font-style:italic"> current</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">void</span><span style="color:#00D9FF;font-weight:bold"> generate</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#7AB8FF;font-weight:bold"> string</span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> text</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#8DC9E6;font-style:italic"> index</span><span style="color:#E0F7FF">, </span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#8DC9E6;font-style:italic"> current</span><span style="color:#E0F7FF">) {</span></span>
 <span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (index </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#B8D9EB"> text</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()) {</span></span>
 <span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> current </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> '</span><span style="color:#FF9D5A">\n</span><span style="color:#00FF9F">'</span><span style="color:#E0F7FF">;</span></span>
 <span><span style="color:#00D9FF;font-weight:bold">        return</span><span style="color:#E0F7FF">;</span></span>
@@ -94,10 +94,34 @@
 </div>
         <p>We see here the same principle first. First, a condition <code>(index == text.size())</code>, that when true, it will return (stop the function in that iteration), and print <code>current</code>. Why? Because that means, that the word is already the correct size, so we should print it, and add a new line for the next result.</p>
         <p>On the other hand, when the condition is false, we get our majestic recursion.</p> <!-- PietroCheckmate IYKYK ( ͡~ ͜ʖ ͡°) -->
-        <p></p>
+        <p>So, first we add to current, the first the character at our index.</p>
+        <p>But, hey what is current? Well, current is basically your progress on each individual string. Let's take a look at the arguments the function takes, to understand each of them.</p>
+        <p>Well, the generate() takes three arguements, the first of which is <code>string& text</code>. Now, we could have simply written <code>string text</code>, and it would have actually worked. But the thing is, that text should never change anyway. Writing it without the <code>&</code> it would make a new copy of the string to store it in a new variable. That might be fine in smaller words, but the longer the word, the more variables the program will need, which translates to loads more memory thrown away in the garbage basically.</p>
+        <p>Using <code>string&</code> points instead to <code>text</code> in the memory, instead of making it a new variable. You don't really have to fully understand it, or use it for now, but it just is a really useful feature in C++, that you should have an idea about. Just understanding that it points instead of making new copies is enough for now.</p>
+        <p>Our next arguement is <code>int index</code>. That's just a regular int, that will start at 0, and its whole purpose is to tell the computer, where we are, so it can add or not, the space.</p>
+        <p>And our third and final, is <code>string current</code> which stores our progress on each string. Maybe not like that. It's more like, we write in it, till it is full then print it out. Then erase it, and use it again.</p>
+        <p>Back to the function code.</p>
+        <p>We have our <code>current</code>, so we add a character to it. Let's say this is the first run of the function. <code>current</code> is still set to "", so we have to add the first character first.</p>
+        <p>For the sake of simplicity, we'll assume the user enters abcd. Now, current will have "a". Let's continue</p>
+        <p>We then run the function again, with current, and index + 1. Now, what this will do, is add another character, and get us one step closer to the full length string. In this path though, we didn't do any extra spaces. Where do we add the spaces?</p>
+        <p>Well, after that generation, we do another one, but with <code>current + " "</code> instead. Now, that's the same idea, as last time, but in this case it had a space before writing the next character. And in both cases, the algorithm will keep going, and adding characters, with or without spaces.</p>
+        <p>But what about the condition? That checks this isn't the penultimate generation. Basically, if <code>index + 1 == text.size()</code> that means, the next character is the last one, so we don't want a space at the end. Just like we added the first character, before doing anything.. </p>
+        <p>So now, we have all the function explained, what about the <code>getline()</code>.</p>
+        <p>Basically, <code>getline()</code> is <code>cin</code> on steroids. Well, what's wrong with <code>cin</code> you may ask. Well, <code>cin</code> actually doesn't take input after the first space it encouters. Now, that isn't good, because WHAT IF, somebody decided to write something like "DUNE's a masterpiece". <i>Just an example btw.</i> Well, it will only take DUNE's and will throw away the rest of the line</p>
+        <p><code>getline()</code>'s whole job, is to not do that. So it gets everything in the line, including what was written after the space. Cool!!</p>
+    </section>
+    
+    <section>
+        <h1>Quick Revision</h1>
+        <p>Well, let's wrap this lesson up, because it probably was more complicated than the previous ones.</p>
+        <p><i>If not, then it's either that you're REALLY smart, or I am REALLY smart, to have explained it in such a way. I hope it's the latter.</i></p>
+        <p>Soooo, actually, you don't HAVE to go now, after your first read of the page - <i>was probably quick skimming but anyway</i> - and go write the code yourself. Take your time while reading, make sure you understand, and if something is unclear don't hesitate to fire a message.</p>
+        <p>Also, this lesson will need lots of practice, for you to actually use it later. So, don't try to memorise this code, since I already told you, realistically its useless, but what matters is the concept. And you'll also understand lots of memes about recursion, because they really are a hidden gem. Google "recursion memes" and you'll understand.</p>
+        <p>Finally, let me remind you that recursion is not necessarily the only way to solve a problem. In fact, it's not necessarily that effecient because it basically brute-force. In a case like this, I actually NEEDED all combinations, but sometimes, you're searching for something instead. Well, then brute-force should be your last resort instead of your first.</p>
+        
     </section>
 
-    <!-- <section id="quiz">
+    <section id="quiz">
         <h1>Quiz</h1>
         <p class="question">FIB~Convert 15 to binary (8 bits) ^~00001111</p>
 
@@ -117,7 +141,7 @@
         </button>
         <p id="Done"></p>
         <p id="feedback"></p>
-    </section> -->
+    </section>
 
     
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>

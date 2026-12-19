@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-void generate(const string& text, size_t index, string current) {
+void generate(const string& text, int index, string current) {
     if (index == text.size()) {
         cout << current << '\n';
         return;
