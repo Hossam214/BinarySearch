@@ -1,8 +1,23 @@
-int x = 5;
+#include <iostream>
+#include <string>
+using namespace std;
 
-int recurse(int x){
-    if (base_case){
-        return x; // Ends the function
+void generate(const string& text, size_t index, string current) {
+    if (index == text.size()) {
+        cout << current << '\n';
+        return;
     }
-    recurse(new_x);
+
+    current += text[index];
+    generate(text, index + 1, current);
+
+    if (index + 1 < text.size()) {
+        generate(text, index + 1, current + " ");
+    }
+}
+
+int main() {
+    string input;
+    getline(cin, input);
+    generate(input, 0, "");
 }

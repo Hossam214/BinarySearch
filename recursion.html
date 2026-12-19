@@ -40,8 +40,9 @@
         <a href="https://dictionary.cambridge.org/dictionary/english/recursion"><p>Here's Cambridge Dictionary's definition</p><pre>Recursion is the practice of putting a structure such as a phrase inside a structure of the same kind</pre></a>
         <p>And, backtracking? That's basically reversing, or undoing what we did.</p>
         <p>Well, maybe that didn't really help that much. Forget the dictionary definition. Recursion and backtracking is simply when you have a problem with LOTS of possible outcomes, and you want to find them all, or reach a specific one, but you don't know the path.</p>
-        <p>In this lesson, we will apply the idea to finding every permutation of a string. That means like "abcd" can be turned into "a", "b", "ab", "ba", "c", "abc", "acb", etc. And, it should work for ANY string, which means we can't fix it to a certain code, that will print every permutation of 4 character strings.</p>
-        <p>So.. how should we approach this? Well, we will take the first letter, and put in a string. Then we have 2 options, either to add another letter, or not. We will do it again for each outcome we get, till we reach 4 lettered strings. Then we stop.</p>
+        <p>In this lesson, we will apply the idea, by finding every possible strings that can be made by placing spaces. That means like "abcd" can be turned into "a bcd", "ab cd", "a b cd", "a b c d", etc. And, it should work for ANY string, which means we can't fix it to a certain code. That said, if after reading this you still don't understand, then check out <a href="https://www.geeksforgeeks.org/dsa/print-possible-strings-can-made-placing-spaces/">GeekForGeeks</a> explanation. They're the place I learned it from, and they will use similar code.</p>
+        <p>So.. how should we approach this?</p>
+        <p>So, at each index, we have two options, either to add a space, or not, and then we continue with that idea, till we get all the different ways to write it.</p>
         <p>This is oversimplified and complex at the same time. I hope the animation clears it up a little.</p>
         <p><del>Animation will be added later</del></p>
         <img src="https://miro.medium.com/v2/resize:fit:1268/1*3K1-xsPyGVwhSXstZoxtug.png" alt="">
@@ -63,6 +64,37 @@
 </div>
         <p>Now, that is idea with ANY recursive function. You have a condition, if it is true, the code will stop. If it isn't, then it will rerun the code with the new subset or smth.</p>
 
+        <p>This should be the new code. Let's examine it together.</p>
+        <!-- AI DISCLAIMER: I wrote the C++ code first, but when I found bugs, and struggled to fix them, I let AI write a simpler code, and used it, and will explain it myself. Also, my code was way more complex, but this is more readable.  -->
+        <div style="max-width:100%;overflow:auto">
+<p style="font-family:inherit;margin:0 0 0.25em"><strong>code.cpp</strong></p>
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;string></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">void</span><span style="color:#00D9FF;font-weight:bold"> generate</span><span style="color:#E0F7FF">(</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#7AB8FF;font-weight:bold"> string</span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> text</span><span style="color:#E0F7FF">, </span><span style="color:#4D9FFF;font-weight:bold">size_t</span><span style="color:#8DC9E6;font-style:italic"> index</span><span style="color:#E0F7FF">, </span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#8DC9E6;font-style:italic"> current</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (index </span><span style="color:#00D9FF;font-weight:bold">==</span><span style="color:#B8D9EB"> text</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()) {</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> current </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> '</span><span style="color:#FF9D5A">\n</span><span style="color:#00FF9F">'</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        return</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#E0F7FF">    current </span><span style="color:#00D9FF;font-weight:bold">+=</span><span style="color:#B8D9EB"> text</span><span style="color:#E0F7FF">[index];</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    generate</span><span style="color:#E0F7FF">(text, index </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">, current);</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    if</span><span style="color:#E0F7FF"> (index </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#FFD95A"> 1</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;</span><span style="color:#B8D9EB"> text</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        generate</span><span style="color:#E0F7FF">(text, index </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">, current </span><span style="color:#00D9FF;font-weight:bold">+</span><span style="color:#00FF9F"> " "</span><span style="color:#E0F7FF">);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">() {</span></span>
+<span><span style="color:#E0F7FF">    string input;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    getline</span><span style="color:#E0F7FF">(cin, input);</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    generate</span><span style="color:#E0F7FF">(input, </span><span style="color:#FFD95A">0</span><span style="color:#E0F7FF">, </span><span style="color:#00FF9F">""</span><span style="color:#E0F7FF">);</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>We see here the same principle first. First, a condition <code>(index == text.size())</code>, that when true, it will return (stop the function in that iteration), and print <code>current</code>. Why? Because that means, that the word is already the correct size, so we should print it, and add a new line for the next result.</p>
+        <p>On the other hand, when the condition is false, we get our majestic recursion.</p> <!-- PietroCheckmate IYKYK ( ͡~ ͜ʖ ͡°) -->
+        <p></p>
     </section>
 
     <!-- <section id="quiz">
