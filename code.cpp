@@ -1,11 +1,8 @@
-#include <iostream>
-#include <numeric>
-using namespace std;
+int x = 5;
 
-int main(){
-    int x = 5, y = 7;
-    x = x ^ y;
-    y = x ^ y;
-    x = x ^ y;
-    cout << "X: " << x << "Y: " << y;
+int recurse(int x){
+    if (base_case){
+        return x; // Ends the function
+    }
+    recurse(new_x);
 }
