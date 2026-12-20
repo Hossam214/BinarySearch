@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<head>
+    <title>Sum of Digits</title>
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <section id="start">
+        <div id="start-content">
+            <h1>Sum of Number Digits</h1>
+            <div id="start-enter-button">
+                <a href="#intro">
+                    Click here to start learning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+        <div class="links">
+            <a href="#intro">Introduction</a>
+            <a href="#onePointer">One Pointer Method</a>
+            <a href="#twoPointers">Two Pointer Method</a>
+            <a href="#builtinFunction">Built-in Function</a>
+            <a href="#quiz">Quiz</a>
+        </div>
+    </div>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
+    <section id="intro">
+        <p>Last lesson, we were discovering methods to reverse an array efficiently. Let's try a different problem this time..</p>
+        <p>Today, the user will enter a number let's say 5453, and the code will output the sum of the digits. So for 5453 it will be 5 + 4 + 5 + 3 = 17. But it obviously works with any other idea as well.</p>
+        <p>As usual, there are going to be multiple ways to solve it.</p>
+        <p>How would you approach it?</p>
+        <p>Personally, I'd choose to turn it to a string, and just add up the characters, but in C++ that's easier said than done. It's totally doable and will work, but it just doesn't look as good in C++ as it is in Python, but we'll do it anyway.</p>
+        <p>Another approach, perhaps more mathematical, though sometimes less efficient, <i>and sometimes more, don't worry it's not useless</i> is going to be the second method to use.</p>
+        <p>Let's try out the string conversion method first.</p>
+    </section>
+
+    <section>
+        <h1>Type Conversion</h1>
+        <p>Before we start, this code will need many types of conversions, so perhaps now is the best time to discuss them.</p>
+        <p>As we know C++ variables don't really change their type, whatever you do to achieve that.</p>
+        <p>So, there are two types of type conversions in C++: <i>what a mouthful!</i></p>
+        <ul>
+            <li>Implicit Conversion</li>
+            <li>Explicit Conversion</li> <!-- No no no, not that kind of explicit. -->
+        </ul>
+        <p>You may have concluded this automatically, but implicit is basically the compiler being kind enough to not throw an error in your face, by solving minor problems for itself, whereas explicit is when the programmer writes an <i>EXPLICIT</i> type conversion. Well, that probably wasn't helpful. Like, he states to the compiler, that he wants it that way.</p>
+        <!-- pun half-intended or indented😉. OK maybe that's a little too many puns, but I'm too sleepy to think straight.-->
+        <p>Let's start with implicit first.</p>
+        <p>Implicit conversion (also called implicit type casting) includes subtle things like for instance the conversion between a numeric datatype, and one that is bigger, or integers to decimal numbers (float or double), or even bool to int.</p>
+        <p>Here's the syntax:</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 6</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">float</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x;</span></span></code></pre>
+</div>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">bool</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FF9D5A"> true</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x;</span></span></code></pre>
+</div>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 50</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">double</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> x;</span></span></code></pre>
+</div>
+        <p>There are also countless other examples, but you get the idea. Right? I hope so..</p>
+        <p>So in implicit type casting, you write something as a variable, but it isn't actually the same as the new variable it will be put in. The difference has to be subtle though.</p>
+        <p>Next, we have explicit type casting (type conversion). This obviously has to be something else entirely. Well, it's not that different. Just slightly different.</p>
+        <p>Explicit type casting, is when it requires you to write that this is a char, or int, or whatever. For example, if you have a float, and you want only the number before the decimal point, then you turn it to int right? Yeah, but the compiler isn't sure that's what you even wanted to do. So instead, it just waits for your confirmation.</p>
+        <p>It's not only in numbers though. Or maybe it mostly is, but what I mean, is that it's not only numeric to numeric conversions.</p>
+        <p>Another common implementation is with char to int for example. Or integer to string, string to integer etc.. And that's exactly what we will need in this lesson. But keep in mind that in C++, explicit type conversion is really stubborn as we will see. The developers seemed to have internal fights together, which led to basically each conversion having it's own distinct way of being declared.</p>
+        <p>Take string to integer as an example. It's function is stoi() short for string to integer. <i>Technically std::stoi, but just use <code>using namespace std;</code> and forget it.</i></p>
+        <p>So to implement it, it goes like this:</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#E0F7FF">string x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#00FF9F"> "123"</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#7AF0FF;font-weight:bold"> stoi</span><span style="color:#E0F7FF">(x);</span></span></code></pre>
+</div>
+        <p>Just in case you didn't understand by now, if you just attempted implicit it would have caused an error, because it will be thinking that only psychopaths would dare put a string inside an integer, and it didn't know programmers were hidden psychos. Maybe that went too far, but you get what I mean.</p>
+        <p>That was a straightforward function though. What was the problem. You think it's fine. Take a look at the integer to char conversion:</p>
+<div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 12</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">char</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#7AF0FF;font-weight:bold"> chr</span><span style="color:#E0F7FF">(x);</span></span></code></pre>
+</div>
+        <p><i>Yeah, but that's still not bad.</i></p>
+        <p>Oh is it? Here's integer to string</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 12</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">string y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#B8D9EB"> Integer</span><span style="color:#E0F7FF">.</span><span style="color:#7AF0FF;font-weight:bold">toString</span><span style="color:#E0F7FF">(x);</span></span></code></pre>
+</div>
+        <p>And float to integer</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#071820;color:#e0f7ff"><code><span><span style="color:#5AD4FF;font-weight:bold">float</span><span style="color:#E0F7FF"> x </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#FFD95A"> 12.6</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF"> y </span><span style="color:#7AF0FF;font-weight:bold">=</span><span style="color:#E0F7FF"> (</span><span style="color:#5AD4FF;font-weight:bold">int</span><span style="color:#E0F7FF">)x;</span></span></code></pre>
+</div>
+        <p>I think you got it by now.</p>
+        <p>I personally like to believe that Dr Jekyll was one of the developers so I can get over this crisis. But you don't need to do that.</p>
+        <p>Actually there is a valid reason to why this is the case. Each one of these was developed independently. Especially the ones with string. String isn't even a standard datatype in C++, instead you have to import it from a library. And each was added in a different version, which makes this whole thing only slightly more bearable.</p>
+        <p>You know what. Don't bother. Just google it when you need it.. Or memorise it if you're going in a job interview.</p>
+        <p>Anyway this wasn't really the main goal of the lesson, so let's go back to it, and IF you are interested in finding more, GeeksForGeeks is always a great go to reference for extra information.</p>
+        <p>Here's their page on <a href="https://www.geeksforgeeks.org/dsa/implicit-and-explicit-type-casting/#implicit-type-casting-examples">typecasting</a>.</p>
+    </section>
+
+    <section id="stringConversion">
+        <h1>String Conversion Method</h1>
+        <p></p>
+    </section>
+
+    <!-- <section id="quiz">
+        <h1>Quiz</h1>
+        <p class="question">MCQ~How can I get the start of a vector called v~v.last()~v.end()~v[-1]~v~2</p>
+        
+        <div id="question"><p id="questionText"></p></div>
+        <div class="gridQuiz"></div>
+        <button id="next" onclick="processQuestion()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Continue</div>
+        </button>
+        <button id="FIBnext" onclick="FIBChoose()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Enter</div>
+        </button>
+        <p id="Done"></p>
+        <p id="feedback"></p>
+    </section> -->
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="quiz.js"></script>
+    <script src="script.js"></script>
+</body>
