@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<head>
+    <title>Reversing Arrays</title>
+    <link rel="stylesheet" href="newStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">    
+    <link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Rancho&family=Roboto:ital,wght@0,100..900;1,100..900&family=VT323&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> 
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="nighty"></div>
+    <div class="upDIV"></div>
+    <section id="start">
+        <div id="start-content">
+            <h1>Reversing Arrays</h1>
+            <div id="start-enter-button">
+                <a href="#intro">
+                    Click here to start learning
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="sidenav" id="menucontainer">
+        <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
+        <div class="links">
+            <a href="#intro">Introduction</a>
+            <a href="#quiz">Quiz</a>
+        </div>
+    </div>
+    <span onclick="toggleNav()" class="menu-toggle" style="color: var(--normal-bg-color)"><i class="fa-solid fa-bars"></i></span>
+
+    <section id="intro">
+        <p>Today, we will be discussing reversing arrays. Reversing arrays, basically means turning a set of numbers like [1,2,5,4,3], into a set with the opposite order [3,4,5,2,1]. Also, I didn't make them sorted ascendingly, or descendingly, so it's clear, that those are distinct matters, to deal with.</p>
+        <p>Now, this - on the surface - is trivial, but when we dig deeper.. </p>
+        <p>Well, we'll prove it IS trivial.</p>
+        <p>Then WHY? Why is such a trivial matter something to make a whole lesson on? This problem can be solved in multiple ways though, some of which are more efficient than the others.</p>
+        <p>The first method that will come to your mind, is to just make a temporary array, that will store the swapped array, then we switch them together.</p>
+        <p>So it will approximately like this:</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF">> </span><span style="color:#00D9FF;font-weight:bold">reverse</span><span style="color:#E0F7FF">(</span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF">> </span><span style="color:#8DC9E6;font-style:italic">arr</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> temp </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {}</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()<span style="color:#E0F7FF">; i++</span>){</span></span>
+<span><span style="color:#B8D9EB">        temp</span><span style="color:#E0F7FF">[i] </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">[</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">.</span><span style="color:#B8D9EB">size</span><span style="color:#00D9FF;font-weight:bold"> -</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">];</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">()<span style="color:#E0F7FF">; i++</span>){</span></span>
+<span><span style="color:#B8D9EB">        arr</span><span style="color:#E0F7FF">[i] </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> temp</span><span style="color:#E0F7FF">[i];</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> arr;</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>  
+        <p>But the problem is, that we already took a look at complexity. And, this method - though intuitive - is quite unefficient. For example, the space complexity, and time complexity are both <code>O(log(n))</code></p>
+        <p>And, we already know that <code>O(log(n))</code> is unefficient, especially when used on larger arrays (n). And in a case like this, we have an awesome option, that will let us reach <code>O(1)</code> space. It will still take the same time, but will no longer need the extra array, and will swap it internally straight away.</p>
+        <p>Now, I can hear you shouting: "I already thought of that!". Maybe you did. But at least most people who did, where thinking of doing it normally, as in <code>arr[0] = arr[n-i-1]</code> or at least something similar.</code></p>
+        <p>There's a problem with that method though. It will result in problems, regarding the fact that we already changed the array values. For instance, if the first element becomes the same as the last, then, we just discarded whatever was in the first value. So, no that method HAS to have a temp variable with it.</p>
+        <p>Instead, we will use a builtin function called <code>swap()</code>..</p>
+    </section>
+    <section id="code">
+        <p>To reverse using the swap function, we have two similar methods.</p>
+        <p>The first one, uses a for loop, which runs till <code>arr.size() / 2</code>, which is the first half of the array.</p>
+        <p>The main idea is simply to <code>swap(arr[i], arr[arr.size() - i - 1])</code>.</p>
+        <p>That's it, so let's do it together.</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;vector></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF">> </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(</span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF">></span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> arr</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        swap</span><span style="color:#E0F7FF">(</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[i], </span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">]);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> arr;</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> ex </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#E0F7FF"> {</span><span style="color:#FFD95A">1</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">2</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">3</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">4</span><span style="color:#E0F7FF">,</span><span style="color:#FFD95A">5</span><span style="color:#E0F7FF">};</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#4D9FFF;font-weight:bold"> int</span><span style="color:#E0F7FF"> smth : </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(ex)){</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> smth </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>Most of the code should be intuitive enough, but there might be a few tiny things we should check.</p>
+        <p>The code starts with three lines. All of them are pretty much routine lines, that you write. The iostream is what allows us to do cin, cout, and interact with the terminal, and vector obviously is to use vectors.</p>
+        <p>Then, we have <code>using namespace std;</code>. This makes life much easier, because you normally would need to write, std:: before cin, cout, endl, etc, but now you omit it. Without it, outputting something to the terminal will need to be <code>std::cout</code>. Don't worry we will explore the code in depth later.</p>
+        <p>We then have a function that will return a vector of ints. It has inside only one arguement <code>vector^lt;int>& arr</code>. You already know the vector part, but what is the <code>&</code> doing? It returns the place of the array instead of copying the whole array, to save memory. We'll use it again later, so try to keep it in mind, but you just have to know it's not necessary, and it isn't even used all the time, because sometimes, we actually NEED the copy, and the <code>&</code> would just be a hassle.</p>
+        
+    </section>
+
+    <!-- <section id="quiz">
+        <h1>Quiz</h1>
+        <p class="question">FIB~Declare a variable named x as a float of value 67.8:<br>^~float x = 67.8;</p>
+        
+        <div id="question"><p id="questionText"></p></div>
+        <div class="gridQuiz"></div>
+        <button id="next" onclick="processQuestion()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Continue</div>
+        </button>
+        <button id="FIBnext" onclick="FIBChoose()">
+            <div class="keyGuide">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 120 120"><rect id="rect-ko2gya5arrj" fill="none" width="99.122354" height="99.122354" rx="26" ry="26" stroke="rgb(255,255,255)" stroke-width="15" transform="translate(100.438823 100.438823)"></rect><path id="path-5sw2l12smkr" d="M128.08232,129.746093L128.08232,162.481814L172.081945,162.481814L159.68109,150.08096" fill="none" stroke="rgb(255,255,255)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M172.081945,162.481814L158.489581,176.074179L172.081945,162.481814Z" fill="none" stroke="rgb(255,255,255)" stroke-width="8" id="path-e7uxilf4d5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+            <div>Enter</div>
+        </button>
+        <p id="Done"></p>
+        <p id="feedback"></p>
+    </section> -->
+    
+    <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
+    <script src="quiz.js"></script>
+    <script src="script.js"></script>
+</body>

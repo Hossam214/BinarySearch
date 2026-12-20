@@ -24,6 +24,9 @@
     <div class="sidenav" id="menucontainer">
         <a href="index.html" style="font-size: 2em; text-align: center;"><i class="fa-solid fa-house"></i></a>
         <div class="links">
+            <a href="#explanation">Explanation</a>
+            <a href="#recursion">Explanation</a>
+            <a href="#revision">Revision</a>
             <a href="#quiz">Quiz</a>
         </div>
     </div>
@@ -43,14 +46,13 @@
         <p>In this lesson, we will apply the idea, by finding every possible strings that can be made by placing spaces. That means like "abcd" can be turned into "a bcd", "ab cd", "a b cd", "a b c d", etc. And, it should work for ANY string, which means we can't fix it to a certain code. That said, if after reading this you still don't understand, then check out <a href="https://www.geeksforgeeks.org/dsa/print-possible-strings-can-made-placing-spaces/">GeekForGeeks</a> explanation. They're the place I learned it from, and they will use similar code.</p>
         <p>So.. how should we approach this?</p>
         <p>So, at each index, we have two options, either to add a space, or not, and then we continue with that idea, till we get all the different ways to write it.</p>
-        <p>This is oversimplified and complex at the same time. I hope the animation clears it up a little.</p>
-        <p><del>Animation will be added later</del></p>
+        <p>This is oversimplified and complex at the same time. Basically, it's the same idea as this image.</p>
         <img src="https://miro.medium.com/v2/resize:fit:1268/1*3K1-xsPyGVwhSXstZoxtug.png" alt="">
         <p>Now this specific implementation, is trivial, and you probably won't need it. Instead, it's simply going to be a method, to give you a better understanding of the concept, by the end of the lesson, not for memorising this specific code.</p>
         <p>Let's try writing the code then.</p>
     </section>
 
-    <section>
+    <section id="recursion">
         <p>First of all, writing recursion needs a function, which in turn needs two things. A base condition, and a recursion line.</p>
         <div style="max-width:100%;overflow:auto">
 <pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> x </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 5</span><span style="color:#E0F7FF">;</span></span>
@@ -111,14 +113,14 @@
         <p><code>getline()</code>'s whole job, is to not do that. So it gets everything in the line, including what was written after the space. Cool!!</p>
     </section>
     
-    <section>
+    <section id="revision">
         <h1>Quick Revision</h1>
         <p>Well, let's wrap this lesson up, because it probably was more complicated than the previous ones.</p>
         <p><i>If not, then it's either that you're REALLY smart, or I am REALLY smart, to have explained it in such a way. I hope it's the latter.</i></p>
         <p>Soooo, actually, you don't HAVE to go now, after your first read of the page - <i>was probably quick skimming but anyway</i> - and go write the code yourself. Take your time while reading, make sure you understand, and if something is unclear don't hesitate to fire a message.</p>
         <p>Also, this lesson will need lots of practice, for you to actually use it later. So, don't try to memorise this code, since I already told you, realistically its useless, but what matters is the concept. And you'll also understand lots of memes about recursion, because they really are a hidden gem. Google "recursion memes" and you'll understand.</p>
         <p>Finally, let me remind you that recursion is not necessarily the only way to solve a problem. In fact, it's not necessarily that effecient because it basically brute-force. In a case like this, I actually NEEDED all combinations, but sometimes, you're searching for something instead. Well, then brute-force should be your last resort instead of your first.</p>
-        
+        <p>All you need, is to remember to be creative, because that's the only thing recursion genuinely needs.</p>
     </section>
 
     <section id="quiz">

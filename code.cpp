@@ -1,23 +1,18 @@
 #include <iostream>
-#include <string>
+#include <vector>
 using namespace std;
 
-void generate(const string& text, int index, string current) {
-    if (index == text.size()) {
-        cout << current << '\n';
-        return;
+vector<int> reverser(vector<int>& arr) {
+    for (int i = 0; i < arr.size() / 2; i++){
+        swap(arr[i], arr[arr.size() - i - 1]);
     }
 
-    current += text[index];
-    generate(text, index + 1, current);
-
-    if (index + 1 < text.size()) {
-        generate(text, index + 1, current + " ");
-    }
+    return arr;
 }
 
-int main() {
-    string input;
-    getline(cin, input);
-    generate(input, 0, "");
+int main(){
+    vector<int> ex = {1,2,3,4,5};
+    for (const int smth : reverser(ex)){
+        cout << smth << endl;
+    }
 }
