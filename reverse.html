@@ -54,7 +54,7 @@
         <p>And, we already know that <code>O(log(n))</code> is unefficient, especially when used on larger arrays (n). And in a case like this, we have an awesome option, that will let us reach <code>O(1)</code> space. It will still take the same time, but will no longer need the extra array, and will swap it internally straight away.</p>
         <p>Now, I can hear you shouting: "I already thought of that!". Maybe you did. But at least most people who did, where thinking of doing it normally, as in <code>arr[0] = arr[n-i-1]</code> or at least something similar.</code></p>
         <p>There's a problem with that method though. It will result in problems, regarding the fact that we already changed the array values. For instance, if the first element becomes the same as the last, then, we just discarded whatever was in the first value. So, no that method HAS to have a temp variable with it.</p>
-        <p>Instead, we will use a builtin function called <code>swap()</code>..</p>
+        <p>Instead, we will use a built-in function called <code>swap()</code>..</p>
     </section>
 
     <section id="onePointer">
@@ -184,21 +184,33 @@
     <section id="builtinFunction">
         <h1>Built-in function</h1>
         <p>There is also one more way to do it.</p>
-        <p>Instead of doing it manually, you can instead use the builtin function called <code>reverse()</code>.</p>
+        <p>Instead of doing it manually, you can instead use the built-in function called <code>reverse()</code>.</p>
         <p>Now, this function actually has multiple uses, but they all revolve around reversing the order of the elements in an array, vector, etc.</p>
         <p>We just need to inupt the range (start and end), that will be reversed, et voila!</p>
         <p>Now, let's say we have a string that should be reversed. We must enter thhe beginning and end of the string. So, it goes like this <code>reverse(str.begin(), str.end())</code>. Now, <code>str</code> is reversed.</p>
         <p>Actually vectors also work the exact same way. So we also use the same <code>vec.begin(), vec.end()</code> syntax. The odd one out though, is arrays, which is why most of the time, people just don't use arrays.</p>
         <p>To find the number of elements in an array first, you need to get the size of the array (like in BYTES), then divide it, by the size of one element in it, and now you have the size.</p>
+        <p>So we calculate n like: <code>n = sizeof(arr) / sizeof(arr[0]);</code></p>
         <p>But why get the size? We didn't use it previously. Well, arrays don't have <code>.begin()</code> or <code>.end()</code>. So, instead, we get the size of the array, and - since calling the array already gives us the position of its beginning in the computer's memory - it is equivalent to <code>arr.begin()</code>.</p>
         <p>As for <code>arr.end()</code> it's <code>arr + n</code>. Why does it work you may ask. Well, <code>arr</code> is the beginning of the memory allocation (first element), and if you add 1, you get the next element. That's why you add <code>n</code>, it is just after the last element, which is exactly what <code>arr.end()</code> should do</p>
         <p>So now, we know how to do it properly for each of the datatypes.</p>
         <p>Let's solve a quiz about it.</p>
     </section>
 
-    <!-- <section id="quiz">
+    <section id="quiz">
         <h1>Quiz</h1>
-        <p class="question">FIB~Declare a variable named x as a float of value 67.8:<br>^~float x = 67.8;</p>
+        <p class="question">MCQ~How can I get the start of a vector called v~v.last()~v.end()~v[-1]~v~2</p>
+        <p class="question">MCQ~How can I get the start of a string called v~v.last()~v.end()~v[-1]~v~2</p>
+        <p class="question">MCQ~How can I get the start of an array called v~v.last()~v.end()~v[-1]~v~4</p>
+        <p class="question">MCQ~What does sizeof() calculate?~Size in bits~Number of Elements~Size in bytes~Number of Characters in Variable Name~3</p>
+        <p class="question">FIB~In this lesson there were ^ approaches~4</p>
+        <p class="question">TF~All 4 approaches are equally efficient.~2</p>
+        <p class="question">MCQ~What is the problem with the temp variable approach</p>
+        <p class="question">MCQ~Which of the following is the reason why the temp var approach is inefficient~High Space Complexity~Low Space Complexity~High Time Complexity~Low Time Complexity~1</p>
+        <p class="question">MCQ~Which approach uses left and right indices~One Pointer~Temp Variable~Two Pointer~Built-in function~3</p>
+        <p class="question">FIB~What is the name of the built-in function that reverses the order of the list or array elements?<br>^()~reverse</p>
+        <p class="question">TF~The reverse() function can switch the order of letters in a string.~1</p>
+        <p class="question"></p>
         
         <div id="question"><p id="questionText"></p></div>
         <div class="gridQuiz"></div>
@@ -216,7 +228,7 @@
         </button>
         <p id="Done"></p>
         <p id="feedback"></p>
-    </section> -->
+    </section>
     
     <script src="https://kit.fontawesome.com/5c2b9ed168.js" crossorigin="anonymous"></script>
     <script src="quiz.js"></script>
