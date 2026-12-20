@@ -56,7 +56,8 @@
         <p>There's a problem with that method though. It will result in problems, regarding the fact that we already changed the array values. For instance, if the first element becomes the same as the last, then, we just discarded whatever was in the first value. So, no that method HAS to have a temp variable with it.</p>
         <p>Instead, we will use a builtin function called <code>swap()</code>..</p>
     </section>
-    <section id="code">
+
+    <section id="onePointer">
         <p>To reverse using the swap function, we have two similar methods.</p>
         <p>The first one, uses a for loop, which runs till <code>arr.size() / 2</code>, which is the first half of the array.</p>
         <p>The main idea is simply to <code>swap(arr[i], arr[arr.size() - i - 1])</code>.</p>
@@ -141,8 +142,58 @@
         <p>It uses an idea called two pointers, which is actually pretty common in Competitive Programming.</p>
     </section>
 
-    <section>
+    <section id="twoPointers">
         <h1>Two Pointers</h1>
+        <p>Now, two pointers as a principle uses two indices instead of just one, like we did last time.</p>
+        <p>So we start with a pointer (index) at the leftmost element (first element in list), and another at the very end (leftmost). We call one of them right or r, and the other left or l.</p>
+        <p>Then, they both start moving toward each other, so we add one to l, and decrease one from r, till left is more than r, or even equal to r.</p>
+        <p>Let's write the code, and then we'll clear up anything that still isn't clear.</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;vector></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#E0F7FF">> </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(</span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#E0F7FF">></span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> arr</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> l </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">, r </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">;</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    while</span><span style="color:#E0F7FF"> (l </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> r) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        swap</span><span style="color:#E0F7FF">(</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[l], </span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[r]);</span></span>
+<span><span style="color:#E0F7FF">        l</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">; r</span><span style="color:#00D9FF;font-weight:bold">--</span><span style="color:#E0F7FF">;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> arr;</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF">string</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> ex; </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> x; cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "Enter how many values you will enter.."</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">        int</span><span style="color:#E0F7FF"> tmp; cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> tmp;</span></span>
+<span><span style="color:#B8D9EB">        ex</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(tmp);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#E0F7FF"> string smth : </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(ex)){</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> smth </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>This code actually is exactly like we said previously when explaining the two pointer concept. We start with the two indices, and then one increases and the other decreases. Now, we already have two indices on either side of the list, so we can simply swap them together.</p>
+        <p>Finally, there's one more efficient method.</p>
+    </section>
+
+    <section id="builtinFunction">
+        <h1>Built-in function</h1>
+        <p>There is also one more way to do it.</p>
+        <p>Instead of doing it manually, you can instead use the builtin function called <code>reverse()</code>.</p>
+        <p>Now, this function actually has multiple uses, but they all revolve around reversing the order of the elements in an array, vector, etc.</p>
+        <p>We just need to inupt the range (start and end), that will be reversed, et voila!</p>
+        <p>Now, let's say we have a string that should be reversed. We must enter thhe beginning and end of the string. So, it goes like this <code>reverse(str.begin(), str.end())</code>. Now, <code>str</code> is reversed.</p>
+        <p>Actually vectors also work the exact same way. So we also use the same <code>vec.begin(), vec.end()</code> syntax. The odd one out though, is arrays, which is why most of the time, people just don't use arrays.</p>
+        <p>To find the number of elements in an array first, you need to get the size of the array (like in BYTES), then divide it, by the size of one element in it, and now you have the size.</p>
+        <p>But why get the size? We didn't use it previously. Well, arrays don't have <code>.begin()</code> or <code>.end()</code>. So, instead, we get the size of the array, and - since calling the array already gives us the position of its beginning in the computer's memory - it is equivalent to <code>arr.begin()</code>.</p>
+        <p>As for <code>arr.end()</code> it's <code>arr + n</code>. Why does it work you may ask. Well, <code>arr</code> is the beginning of the memory allocation (first element), and if you add 1, you get the next element. That's why you add <code>n</code>, it is just after the last element, which is exactly what <code>arr.end()</code> should do</p>
+        <p>So now, we know how to do it properly for each of the datatypes.</p>
+        <p>Let's solve a quiz about it.</p>
     </section>
 
     <!-- <section id="quiz">

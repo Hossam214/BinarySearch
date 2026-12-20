@@ -3,8 +3,11 @@
 using namespace std;
 
 vector<string> reverser(vector<string>& arr) {
-    for (int i = 0; i < arr.size() / 2; i++){
-        swap(arr[i], arr[arr.size() - i - 1]);
+    int l = 0, r = arr.size() - 1;
+
+    while (l < r) {
+        swap(arr[l], arr[r]);
+        l++; r--;
     }
 
     return arr;
