@@ -84,8 +84,65 @@
         <p>Most of the code should be intuitive enough, but there might be a few tiny things we should check.</p>
         <p>The code starts with three lines. All of them are pretty much routine lines, that you write. The iostream is what allows us to do cin, cout, and interact with the terminal, and vector obviously is to use vectors.</p>
         <p>Then, we have <code>using namespace std;</code>. This makes life much easier, because you normally would need to write, std:: before cin, cout, endl, etc, but now you omit it. Without it, outputting something to the terminal will need to be <code>std::cout</code>. Don't worry we will explore the code in depth later.</p>
-        <p>We then have a function that will return a vector of ints. It has inside only one arguement <code>vector^lt;int>& arr</code>. You already know the vector part, but what is the <code>&</code> doing? It returns the place of the array instead of copying the whole array, to save memory. We'll use it again later, so try to keep it in mind, but you just have to know it's not necessary, and it isn't even used all the time, because sometimes, we actually NEED the copy, and the <code>&</code> would just be a hassle.</p>
-        
+        <p>We then have a function that will return a vector of ints. It has inside only one arguement <code>vector&lt;int>& arr</code>. You already know the vector part, but what is the <code>&</code> doing? It returns the place of the array instead of copying the whole array, to save memory. We'll use it again later, so try to keep it in mind, but you just have to know it's not necessary, and it isn't even used all the time, because sometimes, we actually NEED the copy, and the <code>&</code> would just be a hassle.</p>
+        <p>We also have a for loop, which loops a variable we make (i in this case), imcreasing it to keep track of the progress.</p>
+        <p>And inside the loop, we see that we will swap the element in the first place for example, with the last, and then the second with second to last, etc. The loop only runs to half the array.</p>
+        <p>Then we return arr, which allows us to access the array (technically vector, but who cares) later.</p>
+        <p>Then, we have our main code inside <code>int main()</code>, where we make a vector, then a loop that will print out each element inside it, one by one.</p>
+        <p>Let me remind you again, that what matters now is more the logic, and not the actual code, for the code will be explained over time in the following lessons.</p>
+        <p>Also, the main code is wrote like that for debugging purposes, so let's make it more suited to user input instead.</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> ex;</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">    int</span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "Enter how many values you will enter.."</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">        int</span><span style="color:#E0F7FF"> tmp;</span></span>
+<span><span style="color:#E0F7FF">        cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> tmp;</span></span>
+<span><span style="color:#B8D9EB">        ex</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(tmp);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#4D9FFF;font-weight:bold"> int</span><span style="color:#E0F7FF"> smth : </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(ex)){</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> smth </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>There. That's way better. Now, the user tells us first how many inputs he will enter, and then they get turned into a vector.</p>
+        <p>Also, something else we should do is switch the vector element datatype to string, because now, it can accept anything the user enters instead of throwing an error when you write letters.</p>
+        <p>So, here is the full code, after the modifications.</p>
+        <div style="max-width:100%;overflow:auto">
+<pre style="white-space:pre-wrap;word-wrap:break-word;background-color:#0a1628;color:#e0f7ff"><code><span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;iostream></span></span>
+<span><span style="color:#00D9FF;font-weight:bold">#include</span><span style="color:#00FF9F"> &#x3C;vector></span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">using</span><span style="color:#4D9FFF;font-weight:bold"> namespace</span><span style="color:#E0F7FF"> std;</span></span>
+<span></span>
+<span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#E0F7FF">> </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(</span><span style="color:#7AB8FF;font-weight:bold">vector</span><span style="color:#E0F7FF">&#x3C;</span><span style="color:#7AB8FF;font-weight:bold">string</span><span style="color:#E0F7FF">></span><span style="color:#4D9FFF;font-weight:bold">&#x26;</span><span style="color:#8DC9E6;font-style:italic"> arr</span><span style="color:#E0F7FF">) {</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#B8D9EB"> arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">/</span><span style="color:#FFD95A"> 2</span><span style="color:#E0F7FF">; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">        swap</span><span style="color:#E0F7FF">(</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[i], </span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">[</span><span style="color:#B8D9EB">arr</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">size</span><span style="color:#E0F7FF">() </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">-</span><span style="color:#FFD95A"> 1</span><span style="color:#E0F7FF">]);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    return</span><span style="color:#E0F7FF"> arr;</span></span>
+<span><span style="color:#E0F7FF">}</span></span>
+<span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#00D9FF;font-weight:bold"> main</span><span style="color:#E0F7FF">(){</span></span>
+<span><span style="color:#E0F7FF">    vector</span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF">string</span><span style="color:#00D9FF;font-weight:bold">></span><span style="color:#E0F7FF"> ex; </span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> x; cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> x;</span></span>
+<span><span style="color:#E0F7FF">    cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#00FF9F"> "Enter how many values you will enter.."</span><span style="color:#00D9FF;font-weight:bold"> &#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">int</span><span style="color:#E0F7FF"> i </span><span style="color:#00D9FF;font-weight:bold">=</span><span style="color:#FFD95A"> 0</span><span style="color:#E0F7FF">; i </span><span style="color:#00D9FF;font-weight:bold">&#x3C;</span><span style="color:#E0F7FF"> x; i</span><span style="color:#00D9FF;font-weight:bold">++</span><span style="color:#E0F7FF">){</span></span>
+<span><span style="color:#4D9FFF;font-weight:bold">        int</span><span style="color:#E0F7FF"> tmp; cin </span><span style="color:#00D9FF;font-weight:bold">>></span><span style="color:#E0F7FF"> tmp;</span></span>
+<span><span style="color:#B8D9EB">        ex</span><span style="color:#E0F7FF">.</span><span style="color:#00D9FF;font-weight:bold">push_back</span><span style="color:#E0F7FF">(tmp);</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span></span>
+<span><span style="color:#00D9FF;font-weight:bold">    for</span><span style="color:#E0F7FF"> (</span><span style="color:#4D9FFF;font-weight:bold">const</span><span style="color:#E0F7FF"> string smth : </span><span style="color:#00D9FF;font-weight:bold">reverser</span><span style="color:#E0F7FF">(ex)){</span></span>
+<span><span style="color:#E0F7FF">        cout </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> smth </span><span style="color:#00D9FF;font-weight:bold">&#x3C;&#x3C;</span><span style="color:#E0F7FF"> endl;</span></span>
+<span><span style="color:#E0F7FF">    }</span></span>
+<span><span style="color:#E0F7FF">}</span></span></code></pre>
+</div>
+        <p>There you have it. But now, let's take a different approach to the same solution logic.</p>
+        <p>It uses an idea called two pointers, which is actually pretty common in Competitive Programming.</p>
+    </section>
+
+    <section>
+        <h1>Two Pointers</h1>
     </section>
 
     <!-- <section id="quiz">
